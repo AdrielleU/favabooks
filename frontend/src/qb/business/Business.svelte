@@ -409,7 +409,7 @@
   }
 
   @media print {
-    .biz .no-print {
+    .biz :global(.no-print) {
       display: none;
     }
 
