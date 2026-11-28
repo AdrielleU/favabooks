@@ -41,7 +41,7 @@
       "qb_general_ledger",
       "qb_exports",
     ],
-    accounting: ["qb_chart", "account", "documents"],
+    accounting: ["qb_chart", "account", "documents", "qb_business"],
     advanced: [
       "query",
       "journal",
@@ -220,6 +220,10 @@
   </ul>
 {/if}
 
+<ul class="navigation top">
+  <QbLink report="qb_contractors" name="Contractors & 1099s" icon="users" />
+</ul>
+
 <QbGroup
   label="Reports"
   icon="chart-column"
@@ -253,6 +257,7 @@
   <ul class="navigation">
     <QbLink report="qb_chart" name="Chart of accounts" />
     <QbLink report="documents" name="Receipts & documents" key="g d" />
+    <QbLink report="qb_business" name="Business filings (AZ)" />
   </ul>
 {/if}
 

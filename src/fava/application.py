@@ -42,6 +42,7 @@ from werkzeug.utils import secure_filename
 
 from fava import LOCALES
 from fava import qb_api  # noqa: F401  # qb-fork: registers the qb_* endpoints
+from fava import qb_contracts  # qb-fork: legal folder files
 from fava import template_filters
 from fava._ctx_globals_class import Context
 from fava.beans import funcs
@@ -107,6 +108,8 @@ CLIENT_SIDE_REPORTS = [
     "qb_bills",
     "qb_exports",
     "qb_banks",
+    "qb_business",
+    "qb_contractors",
     # qb-fork: end
 ]
 
@@ -345,6 +348,14 @@ def _setup_routes(fava_app: Flask) -> None:  # noqa: PLR0915
         if is_document_or_import_file(filename, g.ledger):
             return send_file_inline(filename)
         return abort(404)
+
+    # qb-fork: begin
+    @fava_app.route("/<bfile>/qb_legal_file/", methods=["GET"])
+    def qb_legal_file() -> Response:
+        """Download a file from the ledger's legal folder (contracts)."""
+        return qb_contracts.legal_file(request.args.get("path", ""))
+
+    # qb-fork: end
 
     @fava_app.route("/<bfile>/statement/", methods=["GET"])
     def statement() -> Response:

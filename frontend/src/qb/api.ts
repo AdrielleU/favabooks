@@ -1047,3 +1047,354 @@ export type QbInbox = ValidationT<typeof qb_inbox>;
 /** The inbox folder, the files waiting there, and how many documents. */
 export const get_qb_inbox = async (): Promise<QbInbox> =>
   qb_get("qb_inbox", {}, qb_inbox);
+
+// --- Business filings -----------------------------------------------------------
+
+const qb_formation_row = object({
+  entry_hash: string,
+  date,
+  payee: string,
+  narration: string,
+  amount: decimal,
+  currency: string,
+  account: string,
+  document: string,
+  agent: boolean,
+  paid_through: optional(date),
+});
+
+const qb_task_done = object({
+  entry_hash: string,
+  task: string,
+  date,
+  note: string,
+});
+
+const qb_formation = object({
+  today: date,
+  rows: array(qb_formation_row),
+  agent_paid_through: optional(date),
+  done: array(qb_task_done),
+});
+
+export type QbFormationRow = ValidationT<typeof qb_formation_row>;
+export type QbFormation = ValidationT<typeof qb_formation>;
+export type QbTaskDone = ValidationT<typeof qb_task_done>;
+
+/** Legal and formation spending, and how long a paid agent service runs. */
+export const get_qb_formation = async (): Promise<QbFormation> =>
+  qb_get("qb_formation", {}, qb_formation);
+
+/** Mark a checklist item done (a `custom "tax-done"` entry). */
+export const put_qb_task_done = async (body: {
+  task: string;
+  date: string;
+  note: string;
+}): Promise<string> => qb_put("qb_task_done", body, string);
+
+/** Undo a done mark. */
+export const delete_qb_task_done = async (
+  entry_hash: string,
+): Promise<string> => qb_delete("qb_task_done", { entry_hash }, string);
+
+// --- Owed & paid ------------------------------------------------------------------
+
+const qb_tax_books = object({
+  income: decimal,
+  expenses: decimal,
+  uncategorized: decimal,
+  to_review: number,
+});
+
+const qb_tax_payment = object({
+  entry_hash: string,
+  date,
+  jurisdiction: string,
+  kind: string,
+  tax_year: number,
+  task: string,
+  amount: decimal,
+  payee: string,
+  narration: string,
+  document: string,
+  confirmation: string,
+  guessed: boolean,
+});
+
+const qb_tax_candidate = object({
+  entry_hash: string,
+  date,
+  payee: string,
+  narration: string,
+  amount: decimal,
+  account: string,
+  jurisdiction: string,
+});
+
+const qb_tax_form = object({
+  entry_hash: string,
+  date,
+  path: string,
+  form: string,
+  payer: string,
+  tax_year: number,
+  fields: record(string),
+});
+
+const qb_tax_form_read = object({
+  path: string,
+  form: string,
+  payer: string,
+  tax_year: optional(number),
+  fields: record(string),
+  method: string,
+  ocr_available: boolean,
+  text: string,
+});
+
+const qb_taxes = object({
+  year: number,
+  years: array(number),
+  today: date,
+  currency: string,
+  books: qb_tax_books,
+  prior_books: qb_tax_books,
+  inputs: record(string),
+  prior_inputs: record(string),
+  payments: array(qb_tax_payment),
+  candidates: array(qb_tax_candidate),
+  pay_from: array(string),
+  forms: array(qb_tax_form),
+});
+
+export type QbTaxBooks = ValidationT<typeof qb_tax_books>;
+export type QbTaxPayment = ValidationT<typeof qb_tax_payment>;
+export type QbTaxCandidate = ValidationT<typeof qb_tax_candidate>;
+export type QbTaxes = ValidationT<typeof qb_taxes>;
+export type QbTaxForm = ValidationT<typeof qb_tax_form>;
+export type QbTaxFormRead = ValidationT<typeof qb_tax_form_read>;
+
+/** Read an uploaded W-2, 1099 or 1098 and suggest its boxes. */
+export const get_qb_tax_form_read = async (
+  path: string,
+): Promise<QbTaxFormRead> =>
+  qb_get("qb_tax_form_read", { path }, qb_tax_form_read);
+
+/** Save (or update) a checked tax form. */
+export const put_qb_tax_form = async (body: {
+  path: string;
+  tax_year: number;
+  form: string;
+  payer: string;
+  fields: Record<string, string>;
+  entry_hash?: string;
+}): Promise<string> => qb_put("qb_tax_form", body, string);
+
+/** Remove a saved tax form (the file stays). */
+export const delete_qb_tax_form = async (entry_hash: string): Promise<string> =>
+  qb_delete("qb_tax_form", { entry_hash }, string);
+
+/** Books totals, personal inputs, payments and likely payments for a year. */
+export const get_qb_taxes = async (year = 0): Promise<QbTaxes> =>
+  qb_get("qb_taxes", year ? { year: String(year) } : {}, qb_taxes);
+
+/** Record an income tax payment; returns the entry to attach a receipt to. */
+export const put_qb_tax_payment = async (body: {
+  date: string;
+  jurisdiction: string;
+  kind: string;
+  tax_year: number;
+  amount: string;
+  paid_from: string;
+  confirmation: string;
+}): Promise<{ entry_hash: string }> =>
+  qb_put("qb_tax_payment", body, object({ entry_hash: string }));
+
+/** Book a bank-imported transaction as an income tax payment. */
+export const put_qb_tax_classify = async (body: {
+  entry_hash: string;
+  jurisdiction: string;
+  kind: string;
+  tax_year: number;
+}): Promise<string> => qb_put("qb_tax_classify", body, string);
+
+/** Stop suggesting a transaction as a tax payment. */
+export const put_qb_tax_dismiss = async (entry_hash: string): Promise<string> =>
+  qb_put("qb_tax_dismiss", { entry_hash }, string);
+
+/** Save the year's personal tax inputs. */
+export const put_qb_tax_inputs = async (
+  year: number,
+  inputs: Record<string, string>,
+): Promise<string> => qb_put("qb_tax_inputs", { year, inputs }, string);
+
+// --- Contracts --------------------------------------------------------------------
+
+const qb_legal_file = object({
+  path: string,
+  name: string,
+  size: number,
+  modified: date,
+});
+
+const qb_template_file = object({
+  variant: string,
+  path: string,
+  sha256: string,
+  exists: boolean,
+});
+
+const qb_contract_template = object({
+  id: string,
+  title: string,
+  version: string,
+  group: string,
+  standard: string,
+  signers: array(string),
+  files: array(qb_template_file),
+});
+
+const qb_contract = object({
+  entry_hash: string,
+  date,
+  path: string,
+  fields: record(string),
+  exists: boolean,
+  changed: boolean,
+});
+
+const qb_contracts = object({
+  today: date,
+  folder: string,
+  exists: boolean,
+  templates: array(qb_contract_template),
+  unrecorded: array(qb_legal_file),
+  contracts: array(qb_contract),
+});
+
+export type QbLegalFile = ValidationT<typeof qb_legal_file>;
+export type QbContractTemplate = ValidationT<typeof qb_contract_template>;
+export type QbContract = ValidationT<typeof qb_contract>;
+export type QbContracts = ValidationT<typeof qb_contracts>;
+
+/** Templates, signed files and contract records from the legal folder. */
+export const get_qb_contracts = async (): Promise<QbContracts> =>
+  qb_get("qb_contracts", {}, qb_contracts);
+
+/** Record a signed file, or update its record (with `entry_hash`). */
+export const put_qb_contract = async (body: {
+  path: string;
+  date: string;
+  fields: Record<string, string>;
+  entry_hash?: string;
+}): Promise<string> => qb_put("qb_contract", body, string);
+
+/** Remove a contract record (the file stays). */
+export const delete_qb_contract = async (entry_hash: string): Promise<string> =>
+  qb_delete("qb_contract", { entry_hash }, string);
+
+/** Upload to legal/<signed or w9>/<year>/; returns the path in legal/. */
+export async function put_qb_contract_upload(
+  file: File,
+  folder: "signed" | "w9" | "tax-forms" = "signed",
+  year = 0,
+): Promise<string> {
+  const url = new URL(
+    `${store_get(base_url)}api/qb_contract_upload`,
+    window.location.href,
+  );
+  const body = new FormData();
+  body.set("file", file, file.name);
+  body.set("folder", folder);
+  if (year) {
+    body.set("year", String(year));
+  }
+  const json = await fetch_json(url, { method: "PUT", body });
+  return string(json.data).unwrap(QbInvalidResponseError);
+}
+
+/** URL that opens a file from the legal folder. */
+export const legal_file_url = (path: string): string => {
+  const url = new URL(
+    `${store_get(base_url)}qb_legal_file/`,
+    window.location.href,
+  );
+  url.searchParams.set("path", path);
+  return url.toString();
+};
+
+// --- Contractors and 1099s -----------------------------------------------------------
+
+const qb_contractor_payment = object({
+  entry_hash: string,
+  date,
+  narration: string,
+  nec: decimal,
+  other: decimal,
+});
+
+const qb_filed = object({ entry_hash: string, date, fields: record(string) });
+
+const qb_contractor = object({
+  entry_hash: string,
+  name: string,
+  start: date,
+  fields: record(string),
+  nec: decimal,
+  other: decimal,
+  payments: array(qb_contractor_payment),
+  total_all_years: decimal,
+  filed: optional(qb_filed),
+});
+
+const qb_payee = object({
+  name: string,
+  nec: decimal,
+  payments: number,
+  category: string,
+});
+
+const qb_contractors = object({
+  year: number,
+  years: array(number),
+  today: date,
+  threshold: decimal,
+  currency: string,
+  contractors: array(qb_contractor),
+  payees: array(qb_payee),
+});
+
+export type QbContractor = ValidationT<typeof qb_contractor>;
+export type QbPayee = ValidationT<typeof qb_payee>;
+export type QbContractors = ValidationT<typeof qb_contractors>;
+
+/** Contractors, their payments and 1099 status for a tax year. */
+export const get_qb_contractors = async (year = 0): Promise<QbContractors> =>
+  qb_get("qb_contractors", year ? { year: String(year) } : {}, qb_contractors);
+
+/** Add or update (`entry_hash`) a contractor. */
+export const put_qb_contractor = async (body: {
+  name: string;
+  start: string;
+  fields: Record<string, string>;
+  entry_hash?: string;
+}): Promise<string> => qb_put("qb_contractor", body, string);
+
+/** Stop tracking a contractor. */
+export const delete_qb_contractor = async (
+  entry_hash: string,
+): Promise<string> => qb_delete("qb_contractor", { entry_hash }, string);
+
+/** Record (or update) a filed 1099-NEC. */
+export const put_qb_1099_filed = async (body: {
+  name: string;
+  year: number;
+  date: string;
+  fields: Record<string, string>;
+  entry_hash?: string;
+}): Promise<string> => qb_put("qb_1099_filed", body, string);
+
+/** Remove a filed-1099 record. */
+export const delete_qb_1099_filed = async (
+  entry_hash: string,
+): Promise<string> => qb_delete("qb_1099_filed", { entry_hash }, string);

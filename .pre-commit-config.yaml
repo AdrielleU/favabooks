@@ -15,6 +15,9 @@ repos:
     hooks:
       - id: mdformat
         args: ["--wrap", "80"]
+        # qb-fork: contracts/ holds Common Paper's Standard Terms verbatim and
+        # templates in the builder's own Markdown subset; don't reformat them.
+        exclude: "^contracts/"
         additional_dependencies:
           - mdformat-gfm
           - mdformat-frontmatter

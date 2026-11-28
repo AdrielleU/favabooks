@@ -270,8 +270,8 @@
         Bank / check is what you paid each vendor from bank or cash accounts in
         the period. Those payments count toward a 1099-NEC (flagged from
         {money(threshold, currency)} for this period's year); card and PayPal payments
-        don't, they're reported on a 1099-K. Pick a year above to review a tax year,
-        and confirm with your CPA.
+        don't, they're reported on a 1099-K. Track contractors, W-9s and filed 1099s
+        on <a href={$url_for("qb_contractors/")}>Contractors & 1099s</a>.
       </p>
     {/if}
     <button type="button" class="qb-secondary small" onclick={export_csv}>

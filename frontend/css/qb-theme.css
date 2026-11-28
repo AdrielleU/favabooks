@@ -324,3 +324,32 @@ article td > pre {
   overflow-wrap: anywhere;
   white-space: pre-wrap;
 }
+
+/* --- Full-screen pages ------------------------------------------------------ */
+
+/*
+  A Favabooks page with its own bar (Business filings): hide the books'
+  header and menu while it is shown. Its bar links back to the books.
+*/
+body:has(> article > .qb-standalone) {
+  display: block;
+}
+
+body:has(> article > .qb-standalone) > header,
+body:has(> article > .qb-standalone) > aside,
+body:has(> article > .qb-standalone) .aside-buttons {
+  display: none;
+}
+
+body:has(> article > .qb-standalone) > article {
+  height: 100vh;
+  padding: 0;
+  overflow-y: auto;
+}
+
+@media print {
+  body:has(> article > .qb-standalone) > article {
+    height: auto;
+    overflow: visible;
+  }
+}

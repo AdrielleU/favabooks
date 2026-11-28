@@ -15,14 +15,15 @@ COPY . .
 # (PEP 440, without the leading v of the git tag), e.g. VERSION=0.1.0.
 ARG VERSION=0.0.0+dev
 ENV SETUPTOOLS_SCM_PRETEND_VERSION=${VERSION}
-RUN uv export --locked --no-dev --extra excel --no-emit-project \
+RUN uv export --locked --no-dev --extra excel --extra ocr --no-emit-project \
       --output-file /wheels/requirements.txt \
  && uv build --wheel --out-dir /wheels .
 
 # --- runtime ---
+# tesseract-ocr reads scanned tax forms (with the `ocr` extra's pypdfium2).
 FROM python:3.14-slim-trixie
 RUN apt-get update \
- && apt-get install -y --no-install-recommends git \
+ && apt-get install -y --no-install-recommends git tesseract-ocr \
  && rm -rf /var/lib/apt/lists/*
 COPY --from=build /wheels /wheels
 RUN pip install --no-cache-dir --root-user-action ignore --require-hashes \

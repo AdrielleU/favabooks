@@ -1,0 +1,5 @@
+# Build output of the example, and editable copies.
+example/dist/
+*.docx
+!commonpaper/official/*.docx
+__pycache__/

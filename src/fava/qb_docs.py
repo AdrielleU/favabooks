@@ -435,6 +435,16 @@ def _bank_paid(side: Side, txn: Transaction) -> Decimal:
     return out
 
 
+def vendor_of(txn: Transaction) -> str:
+    """Who a purchase paid: the `vendor` metadata, else the payee."""
+    return _party(PURCHASES, txn)
+
+
+def bank_paid(txn: Transaction) -> Decimal:
+    """What a purchase took out of bank or cash accounts (not cards)."""
+    return _bank_paid(PURCHASES, txn)
+
+
 def list_parties(side: Side, start: str = "", end: str = "") -> list[QbParty]:
     """Customers or vendors from documents and transactions, biggest first.
 

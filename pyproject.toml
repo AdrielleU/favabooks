@@ -40,6 +40,7 @@ dependencies = [
   "click>=7,<9",
   "markdown-it-py>=3,<5",
   "msgspec>=0.19,<1",
+  "pypdf>=6",
   "typing-extensions>=4.5; python_version<\"3.12\"",
   "watchfiles>=0.20.0",
 ]
@@ -58,6 +59,9 @@ fava = "fava.cli:main"
 [project.optional-dependencies]
 # Extra dependencies that are needed for the export to excel.
 excel = ["pyexcel>=0.7", "pyexcel-ods3>=0.6", "pyexcel-xlsx>=0.6"]
+ocr = [
+    "pypdfium2>=4.30",
+]
 
 [dependency-groups]
 # Stuff for the dev environment.
@@ -80,7 +84,7 @@ github-actions = [
 ]
 # Dependencies for tests.
 test = [
-  "fava[excel]",
+  "fava[excel,ocr]",
   "pytest>=8",
   "pytest-cov>=6",
   "typeguard>=4",
@@ -175,7 +179,8 @@ python-version = "3.12"
 unused-type-ignore-comment = "ignore"
 
 [tool.ty.src]
-exclude = ["src/fava/core/ingest.py"]
+# qb-fork: contracts/ runs with its own pinned deps (`uv run --with`).
+exclude = ["src/fava/core/ingest.py", "contracts"]
 
 [tool.mypy]
 mypy_path = "stubs"
@@ -252,6 +257,21 @@ max-args = 9
 "tests/data/import_config.py" = ["D", "INP", "S101"]
 # Lazy imports in CLI and request handlers (for conditionally used deps)
 "src/fava/{__init__,application,json_api,cli}.py" = ["PLC0415"]
+# qb-fork: contracts/build.py is a standalone CLI run with `uv run --with`
+# (not part of the package): it prints, imports lazily and has long render
+# functions.
+"contracts/**" = [
+  "D",
+  "INP",
+  "T201",
+  "PLC0415",
+  "PLR0912",
+  "PLR0915",
+  "FBT",
+  "EM102",
+  "TRY003",
+  "E501",
+]
 
 # pylint is not run as part of linting for Fava anymore but we keep these disables
 # around for devs who might have pylint automatically run by their editors to avoid

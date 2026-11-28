@@ -1,0 +1,19 @@
+# A fictional company, to try the builder:
+#   contracts/build.sh --root contracts/example --verify
+# Your own templates folder has the same shape; keep it with your books
+# (e.g. <ledger folder>/legal/templates/), never in this repository.
+
+[build]
+folders = ["services"]
+
+[provider]
+legal_name = "Sample Studio LLC"
+entity = "an Arizona limited liability company"
+dba = "Sample Studio"
+notice = "legal@example.com"
+security_contact = "security@example.com"
+support_contact = "support@example.com"
+subprocessor_list = "example.com/subprocessors"
+
+# Insured limits in whole dollars; unset limits print as a highlighted field.
+[insurance]

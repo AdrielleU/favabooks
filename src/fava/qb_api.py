@@ -22,12 +22,17 @@ from fava import qb_books  # noqa: F401
 from fava import qb_chart  # noqa: F401
 from fava import qb_close  # noqa: F401
 from fava import qb_connections  # noqa: F401
+from fava import qb_contractors  # noqa: F401
+from fava import qb_contracts  # noqa: F401
+from fava import qb_formation  # noqa: F401
 from fava import qb_inbox  # noqa: F401
 from fava import qb_prices  # noqa: F401
 from fava import qb_qbo  # noqa: F401
 from fava import qb_reconcile  # noqa: F401
 from fava import qb_reports  # noqa: F401
 from fava import qb_sales  # noqa: F401
+from fava import qb_taxes  # noqa: F401
+from fava import qb_taxforms  # noqa: F401
 from fava import qb_transactions  # noqa: F401
 from fava.beans.funcs import hash_entry
 from fava.context import g

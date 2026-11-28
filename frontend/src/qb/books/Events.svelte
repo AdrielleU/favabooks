@@ -4,6 +4,7 @@
   plus future-dated reminders.
 -->
 <script lang="ts">
+  import { url_for } from "../../helpers.ts";
   import { notify, notify_err } from "../../notifications.ts";
   import { router } from "../../router.ts";
   import type { QbEvents } from "../api.ts";
@@ -69,7 +70,9 @@
 <p class="intro muted">
   Facts about the business that change now and then: address, registered agent,
   tax status, licenses. Each holds from its date until the next one of the same
-  kind. Date one in the future to make it a reminder.
+  kind. Date one in the future to make it a reminder. Forming the company, a
+  statutory agent and filing templates are on
+  <a href={$url_for("qb_business/")}>Business filings</a>.
 </p>
 
 {#if upcoming.length}

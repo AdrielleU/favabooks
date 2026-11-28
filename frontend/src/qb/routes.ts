@@ -1,8 +1,10 @@
 import type { FrontendRoute } from "../reports/route.ts";
 import { qb_banks } from "./banks/index.ts";
 import { qb_events, qb_statistics } from "./books/index.ts";
+import { qb_business } from "./business/index.ts";
 import { qb_chart } from "./chart/index.ts";
 import { qb_close_books } from "./close/index.ts";
+import { qb_contractors } from "./contractors/index.ts";
 import { qb_dashboard } from "./dashboard/index.ts";
 import {
   qb_bills,
@@ -51,6 +53,8 @@ export const qb_routes: FrontendRoute[] = [
   qb_invoices,
   qb_vendors,
   qb_bills,
+  qb_contractors,
+  qb_business,
   ...wip_routes,
 ];
 
