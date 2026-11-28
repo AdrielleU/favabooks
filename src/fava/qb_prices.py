@@ -184,6 +184,6 @@ def delete_qb_price(entry_hash: str) -> str:
         msg = "that price isn't in the books (any more)"
         raise ValidationError(msg)
     check_open([entry.date])
-    _, sha256sum = get_entry_slice(entry)
+    sha256sum = get_entry_slice(entry).sha256sum
     ledger.file.delete_entry_slice(entry_hash, sha256sum)
     return f"Deleted the price of {entry.currency} on {entry.date}."

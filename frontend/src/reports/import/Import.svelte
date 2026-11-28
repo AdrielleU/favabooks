@@ -134,23 +134,69 @@
     close_extract();
     if (is_non_empty(without_duplicates)) {
       await save_entries(without_duplicates);
+      router.reload();
     }
     // qb-fork: begin
     // Saved (or everything was already in the books): file the source away.
-    if (imported.filename != null && imported.importer != null) {
-      const moved = await archive_imported_file(
-        files,
-        imported.filename,
-        imported.importer,
-        file_accounts,
-        file_names,
-      );
-      if (moved) {
-        router.reload();
+    await archive_source(imported.filename, imported.importer);
+    // qb-fork: end
+  }
+
+  /**
+   * Save the entries at the given indices and remove them from the dialog.
+   */
+  async function save_group(indices: number[]) {
+    const without_duplicates = indices
+      .flatMap((index) => entries[index] ?? [])
+      .filter((e) => !e.is_duplicate());
+    // qb-fork: begin
+    const imported = { filename: extract_filename, importer: extract_importer };
+    // qb-fork: end
+    // Remove the entries before saving, so that the indices of other groups
+    // are updated before they can be saved.
+    entries = entries.filter((_entry, index) => !indices.includes(index));
+    if (extract_filename != null && extract_importer != null) {
+      const key = `${extract_filename}:${extract_importer}`;
+      if (entries.length) {
+        extract_cache.set(key, entries);
+      } else {
+        extract_cache.delete(key);
+        close_extract();
       }
+    }
+    if (is_non_empty(without_duplicates)) {
+      await save_entries(without_duplicates);
+      router.reload();
+    }
+    // qb-fork: begin
+    // The last group is saved, so the whole file is done: file the source away.
+    if (entries.length === 0) {
+      await archive_source(imported.filename, imported.importer);
     }
     // qb-fork: end
   }
+
+  // qb-fork: begin
+  /** File an imported source document away once all its entries are handled. */
+  async function archive_source(
+    filename: string | null | undefined,
+    importer: string | null | undefined,
+  ) {
+    if (filename == null || importer == null) {
+      return;
+    }
+    const moved = await archive_imported_file(
+      files,
+      filename,
+      importer,
+      file_accounts,
+      file_names,
+    );
+    if (moved) {
+      router.reload();
+    }
+  }
+  // qb-fork: end
 </script>
 
 {#if $import_config == null}
@@ -160,7 +206,7 @@
     > for more information.
   </p>
 {:else}
-  <Extract bind:entries close={close_extract} {save} />
+  <Extract bind:entries close={close_extract} {save} {save_group} />
   <div class="fixed-fullsize-container">
     <div class="filelist flex-column">
       {#if files.length === 0}

@@ -369,7 +369,8 @@ def _edit_entries(
     )
     changed = 0
     for entry_hash, entry in entries:
-        source, sha256sum = get_entry_slice(entry)
+        entry_slice = get_entry_slice(entry)
+        source, sha256sum = entry_slice.slice, entry_slice.sha256sum
         new_source = edit(source)
         if new_source == source:
             continue

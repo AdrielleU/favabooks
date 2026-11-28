@@ -504,7 +504,7 @@ def put_qb_tax_form(
         if old is None:
             msg = "that form isn't in the books (any more)"
             raise ValidationError(msg)
-        _, sha256sum = get_entry_slice(old)
+        sha256sum = get_entry_slice(old).sha256sum
         indent = " " * ledger.fava_options.indent
         source = f'{old.date} custom "{FORM_TYPE}" "{_quote(path)}"' + "".join(
             f'\n{indent}{key}: "{_quote(value)}"'
@@ -533,6 +533,6 @@ def delete_qb_tax_form(entry_hash: str) -> str:
     if old is None:
         msg = "that form isn't in the books (any more)"
         raise ValidationError(msg)
-    _, sha256sum = get_entry_slice(old)
+    sha256sum = get_entry_slice(old).sha256sum
     ledger.file.delete_entry_slice(entry_hash, sha256sum)
     return "Removed the form; the file is still in the legal folder."

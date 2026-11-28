@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-import datetime
+import datetime as dt
 from difflib import Differ
 from http import HTTPStatus
 from importlib.metadata import version
@@ -15,7 +15,6 @@ from fava.beans.funcs import hash_entry
 from fava.context import g
 from fava.core.file import _sha256_str
 from fava.core.file import get_entry_slice
-from fava.core.misc import align
 from fava.json_api import build_json_body_decoder
 from fava.json_api import build_query_string_decoder
 from fava.json_api import ProblemDetails
@@ -370,7 +369,7 @@ def test_api_context(
             entry
             for entry in example_ledger.all_entries_by_type.Transaction
             if entry.narration == r"Investing 40% of cash in VBMPX"
-            and entry.date == datetime.date(2016, 5, 9)
+            and entry.date == dt.date(2016, 5, 9)
         ),
     )
 
@@ -741,38 +740,6 @@ def test_api_source_slice_and_insert_metadata(app_in_tmp_dir: Flask) -> None:
     ]
 
 
-def test_api_format_source(
-    test_client: FlaskClient,
-    example_ledger: FavaLedger,
-) -> None:
-    path = Path(example_ledger.beancount_file_path)
-    url = "/long-example/api/format_source"
-
-    payload = path.read_text("utf-8")
-
-    response = test_client.put(url, json={"source": payload})
-    assert_api_success(response, align(payload, 61))
-
-
-def test_api_format_source_options(
-    app: Flask,
-    test_client: FlaskClient,
-    monkeypatch: pytest.MonkeyPatch,
-) -> None:
-    with app.test_request_context("/long-example/"):
-        app.preprocess_request()
-        path = Path(g.ledger.beancount_file_path)
-        payload = path.read_text("utf-8")
-
-        monkeypatch.setattr(g.ledger.fava_options, "currency_column", 90)
-
-        response = test_client.put(
-            "/long-example/api/format_source",
-            json={"source": payload},
-        )
-        assert_api_success(response, align(payload, 90))
-
-
 def test_api_source_slice_delete(app_in_tmp_dir: Flask) -> None:
     test_client = app_in_tmp_dir.test_client()
     ledger = app_in_tmp_dir.config["LEDGERS"]["edit-example"]
@@ -792,7 +759,7 @@ def test_api_source_slice_delete(app_in_tmp_dir: Flask) -> None:
 
     entry = ledger.all_entries[-1]
     entry_hash = hash_entry(entry)
-    _entry_source, sha256sum = get_entry_slice(entry)
+    sha256sum = get_entry_slice(entry).sha256sum
 
     # delete entry
     response = test_client.delete(
@@ -1016,7 +983,9 @@ def test_api_account_report_empty(
         "budgets": {},
         "charts": data["charts"],
         "dates": [],
+        "interval": "month",
         "interval_balances": [],
+        "type": "tree",
     }
 
 

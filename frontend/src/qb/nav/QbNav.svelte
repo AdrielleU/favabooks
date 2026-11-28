@@ -8,7 +8,7 @@
   import { url_for } from "../../helpers.ts";
   import { _ } from "../../i18n.ts";
   import {
-    keyboardShortcut,
+    keyboard_shortcut,
     show_keyboard_shortcuts,
   } from "../../keyboard-shortcuts.ts";
   import { errors, extensions, ledger_data } from "../../stores/index.ts";
@@ -98,7 +98,7 @@
 <a
   href="#add-transaction"
   class="shortcut-only"
-  {@attach keyboardShortcut("n")}
+  {@attach keyboard_shortcut("n")}
 >
   Add transaction
 </a>
@@ -326,7 +326,7 @@
         class="secondary link"
         title={_("Show keyboard shortcuts")}
         onclick={show_keyboard_shortcuts}
-        {@attach keyboardShortcut("?")}
+        {@attach keyboard_shortcut("?")}
       >
         ?
       </button>

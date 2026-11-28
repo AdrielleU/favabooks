@@ -8,7 +8,7 @@ from typing import TYPE_CHECKING
 from typing import TypeVar
 
 if TYPE_CHECKING:  # pragma: no cover
-    import datetime
+    import datetime as dt
     from collections.abc import Sequence
 
     from fava.beans.abc import Directive
@@ -20,7 +20,7 @@ if TYPE_CHECKING:  # pragma: no cover
 def replace(entry: T, **kwargs: object) -> T:
     """Create a copy of the given directive, replacing some arguments."""
     if hasattr(entry, "_replace"):
-        return entry._replace(**kwargs)  # type: ignore[no-any-return]  # ty:ignore[call-non-callable]
+        return entry._replace(**kwargs)  # type: ignore[no-any-return]  # ty:ignore[not-callable]
     msg = f"Could not replace attribute in type {type(entry)}"
     raise TypeError(msg)
 
@@ -29,7 +29,7 @@ _get_date = attrgetter("date")
 
 
 def slice_entry_dates(
-    entries: Sequence[T], begin: datetime.date, end: datetime.date
+    entries: Sequence[T], begin: dt.date, end: dt.date
 ) -> Sequence[T]:
     """Get slice of entries in a date window.
 

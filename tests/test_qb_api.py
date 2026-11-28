@@ -10,6 +10,7 @@ import pytest
 
 from fava.application import create_app
 from fava.core.file import get_entry_slice
+from fava.core.file import SourceSlice
 
 if TYPE_CHECKING:  # pragma: no cover
     from flask.testing import FlaskClient
@@ -311,9 +312,8 @@ def test_edit_failures_are_reported(
     assert [f["entry_hash"] for f in data["failed"]] == ["missing"]
 
     # A save that fails the sha check (file changed since it was read).
-    def stale_slice(entry: Directive) -> tuple[str, str]:
-        source, _ = get_entry_slice(entry)
-        return source, "stale"
+    def stale_slice(entry: Directive) -> SourceSlice:
+        return SourceSlice(get_entry_slice(entry).slice, "stale")
 
     monkeypatch.setattr("fava.qb_api.get_entry_slice", stale_slice)
     before = ledger.read_text("utf-8")

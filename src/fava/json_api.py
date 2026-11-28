@@ -43,7 +43,6 @@ from fava.core.file import get_entry_slice
 from fava.core.filters import FilterError
 from fava.core.group_entries import group_entries_by_type
 from fava.core.ingest import filepath_in_primary_imports_folder
-from fava.core.misc import align
 from fava.helpers import FavaAPIError
 from fava.internal_api import ChartApi
 from fava.internal_api import get_errors
@@ -57,10 +56,12 @@ if TYPE_CHECKING:  # pragma: no cover
     from collections.abc import Sequence
     from datetime import date
     from decimal import Decimal
+    from typing import Literal
 
     from flask.wrappers import Response
     from werkzeug.datastructures import FileStorage
 
+    from fava.core.file import SourceSlice
     from fava.core.ingest import FileImporters
     from fava.core.inventory import SimpleCounterInventory
     from fava.core.query import QueryResultTable
@@ -68,6 +69,7 @@ if TYPE_CHECKING:  # pragma: no cover
     from fava.core.tree import SerialisedTreeNode
     from fava.internal_api import ChartData
     from fava.util.date import DateRange
+    from fava.util.date import IntervalKey
 
 
 json_api = Blueprint("json_api", __name__)
@@ -227,7 +229,7 @@ def _build_param_struct(func: Callable[..., object]) -> type[Struct] | None:
     if not struct_fields:
         return None
 
-    return msgspec.defstruct(f"{func.__name__}_params", struct_fields)  # ty:ignore[unresolved-attribute]
+    return msgspec.defstruct(f"{func.__name__}_params", struct_fields)  # ty:ignore[missing-attribute]
 
 
 def build_json_body_decoder(
@@ -301,9 +303,9 @@ def api_endpoint(func: Callable[..., object]) -> Callable[[], Response]:
     they are decoded from the JSON request body. Both use a msgspec Struct
     generated from the function's parameters for the typed validation.
     """
-    method, _, name = func.__name__.partition("_")  # ty:ignore[unresolved-attribute]
+    method, _, name = func.__name__.partition("_")  # ty:ignore[missing-attribute]
     assert method in {"get", "delete", "put"}, (  # noqa: S101
-        f"Invalid endpoint function name: {func.__name__}"  # ty: ignore[unresolved-attribute]
+        f"Invalid endpoint function name: {func.__name__}"  # ty: ignore[missing-attribute]
     )
 
     if method == "put":
@@ -372,19 +374,11 @@ def get_context(entry_hash: str) -> Context:
     return Context(serialise(entry), before, after)
 
 
-class SourceSlice(Struct, frozen=True):
-    """Source slice for an entry."""
-
-    sha256sum: str
-    slice: str
-
-
 @api_endpoint
 def get_source_slice(entry_hash: str) -> SourceSlice:
     """Entry slice."""
     entry = g.ledger.get_entry(entry_hash)
-    source_slice, sha256sum = get_entry_slice(entry)
-    return SourceSlice(sha256sum, source_slice)
+    return get_entry_slice(entry)
 
 
 @api_endpoint
@@ -468,12 +462,6 @@ def delete_source_slice(entry_hash: str, sha256sum: str) -> str:
     """Delete an entry source slice."""
     g.ledger.file.delete_entry_slice(entry_hash, sha256sum)
     return f"Deleted entry {entry_hash}."
-
-
-@api_endpoint
-def put_format_source(source: str) -> str:
-    """Format beancount file."""
-    return align(source, g.ledger.fava_options.currency_column)
 
 
 class FileDoesNotExistError(FavaJSONAPIError):
@@ -707,18 +695,21 @@ def get_income_statement() -> TreeReport:
             g.interval,
             (options["name_income"], options["name_expenses"]),
             label=gettext("Net Profit"),
+            key="net_profit",
             invert=invert,
         ),
         ChartApi.interval_totals(
             g.interval,
             options["name_income"],
-            label=f"{gettext('Income')} ({g.interval.label})",
+            label=gettext("Income"),
+            key="income",
             invert=invert,
         ),
         ChartApi.interval_totals(
             g.interval,
             options["name_expenses"],
-            label=f"{gettext('Expenses')} ({g.interval.label})",
+            label=gettext("Expenses"),
+            key="expenses",
         ),
     ]
     root_tree = g.filtered.root_tree
@@ -782,6 +773,7 @@ class AccountReportJournal(Struct, frozen=True):
 
     charts: Sequence[ChartData]
     journal: str
+    type: Literal["journal"] = "journal"
 
 
 class AccountReportTree(Struct, frozen=True):
@@ -791,6 +783,8 @@ class AccountReportTree(Struct, frozen=True):
     interval_balances: Sequence[SerialisedTreeNode]
     budgets: Mapping[str, Sequence[AccountBudget]]
     dates: Sequence[DateRange]
+    interval: IntervalKey
+    type: Literal["tree"] = "tree"
 
 
 @api_endpoint
@@ -806,6 +800,7 @@ def get_account_report(
             g.interval,
             a,
             label=gettext("Changes"),
+            key="changes",
         ),
     ]
 
@@ -816,7 +811,11 @@ def get_account_report(
         )
         if not dates:
             return AccountReportTree(
-                charts, interval_balances=[], budgets={}, dates=[]
+                charts,
+                interval_balances=[],
+                budgets={},
+                dates=[],
+                interval=g.interval.key,
             )
 
         all_accounts = (
@@ -862,6 +861,7 @@ def get_account_report(
             ],
             dates=dates,
             budgets=budgets,
+            interval=g.interval.key,
         )
 
     journal_table_contents = get_template_attribute(

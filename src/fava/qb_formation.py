@@ -221,6 +221,6 @@ def delete_qb_task_done(entry_hash: str) -> str:
     if entry is None:
         msg = "that done mark isn't in the books (any more)"
         raise ValidationError(msg)
-    _, sha256sum = get_entry_slice(entry)
+    sha256sum = get_entry_slice(entry).sha256sum
     ledger.file.delete_entry_slice(entry_hash, sha256sum)
     return "Marked not done."

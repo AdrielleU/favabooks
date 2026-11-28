@@ -145,7 +145,7 @@ def delete_qb_event(entry_hash: str) -> str:
     if entry is None:
         msg = "that event isn't in the books (any more)"
         raise ValidationError(msg)
-    _, sha256sum = get_entry_slice(entry)
+    sha256sum = get_entry_slice(entry).sha256sum
     ledger.file.delete_entry_slice(entry_hash, sha256sum)
     return f"Deleted {entry.type}: {entry.description}."
 

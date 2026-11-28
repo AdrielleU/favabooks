@@ -781,7 +781,8 @@ def match_payment(side: Side, key: str, entry_hash: str) -> str:
         msg = f"that transaction isn't a payment that can settle a {side.doc}"
         raise ValidationError(msg)
     # An open document has a ledger posting, so that account is open.
-    source, sha256sum = get_entry_slice(entry)
+    entry_slice = get_entry_slice(entry)
+    source, sha256sum = entry_slice.slice, entry_slice.sha256sum
     header, *body = source.split("\n")
     meta = [f'  invoice: "{doc.number}"']
     if side.party not in entry.meta:

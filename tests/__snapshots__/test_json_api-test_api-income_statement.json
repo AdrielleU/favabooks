@@ -378,6 +378,8 @@
           "date": "2014-12-31"
         }
       ],
+      "interval": "month",
+      "key": "net_profit",
       "label": "Net Profit",
       "type": "bar"
     },
@@ -515,7 +517,9 @@
           "date": "2014-12-31"
         }
       ],
-      "label": "Income (Monthly)",
+      "interval": "month",
+      "key": "income",
+      "label": "Income",
       "type": "bar"
     },
     {
@@ -845,7 +849,9 @@
           "date": "2014-12-31"
         }
       ],
-      "label": "Expenses (Monthly)",
+      "interval": "month",
+      "key": "expenses",
+      "label": "Expenses",
       "type": "bar"
     }
   ],

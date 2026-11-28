@@ -188,7 +188,8 @@ def put_qb_account_nickname(account: str, nickname: str) -> str:
     if entry is None:
         msg = f"unknown account '{account}'"
         raise ValidationError(msg)
-    source, sha256sum = get_entry_slice(entry)
+    entry_slice = get_entry_slice(entry)
+    source, sha256sum = entry_slice.slice, entry_slice.sha256sum
     header, *rest = source.split("\n")
     rest = [
         line for line in rest if not re.match(rf"\s+{NICKNAME_KEY}\s*:", line)

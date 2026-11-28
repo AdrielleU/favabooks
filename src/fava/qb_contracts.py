@@ -417,7 +417,7 @@ def put_qb_contract(
         if old is None:
             msg = "that record isn't in the books (any more)"
             raise ValidationError(msg)
-        _, sha256sum = get_entry_slice(old)
+        sha256sum = get_entry_slice(old).sha256sum
         indent = " " * ledger.fava_options.indent
         source = (
             f'{day} custom "{CONTRACT_TYPE}" "{_quote(relative)}"'
@@ -450,7 +450,7 @@ def delete_qb_contract(entry_hash: str) -> str:
     if old is None:
         msg = "that record isn't in the books (any more)"
         raise ValidationError(msg)
-    _, sha256sum = get_entry_slice(old)
+    sha256sum = get_entry_slice(old).sha256sum
     ledger.file.delete_entry_slice(entry_hash, sha256sum)
     return "Removed the record; the file is still in the legal folder."
 

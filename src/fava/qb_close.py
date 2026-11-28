@@ -204,7 +204,7 @@ def delete_qb_close() -> str:
         reverse=True,
     )
     for entry in entries:
-        _, sha256sum = get_entry_slice(entry)
+        sha256sum = get_entry_slice(entry).sha256sum
         ledger.file.delete_entry_slice(hash_entry(entry), sha256sum)
     previous = closes[-2].date if len(closes) > 1 else None
     return f"Reopened the books after {latest.date}." + (

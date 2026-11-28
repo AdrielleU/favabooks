@@ -20,7 +20,6 @@ import {
 } from "../lib/validation.ts";
 import { notify, notify_err } from "../notifications.ts";
 import { query_validator } from "../reports/query/query_table.ts";
-import { router } from "../router.ts";
 import { base_url } from "../stores/index.ts";
 import { set_mtime } from "../stores/mtime.ts";
 import {
@@ -28,6 +27,7 @@ import {
   commodities_validator,
   context_validator,
   error_validator,
+  html_fragment,
   importable_files_validator,
   ledgerDataValidator,
   options_validator,
@@ -78,7 +78,6 @@ type PutEndpoint =
   | "add_document"
   | "add_entries"
   | "attach_document"
-  | "format_source"
   | "move"
   | "source"
   | "source_slice"
@@ -138,7 +137,7 @@ async function fetch_and_handle_api_call<R>(
 ): Promise<R> {
   const json = await fetch_json(url, init);
   if (typeof json.mtime === "string") {
-    set_mtime(json.mtime);
+    set_mtime(json.mtime, init.signal);
   }
   const res = validator(json.data);
   return res.unwrap(InvalidResponseDataError);
@@ -146,16 +145,22 @@ async function fetch_and_handle_api_call<R>(
 
 /**
  * Define a function to call the endpoint with the required parameters.
+ *
+ * The returned function takes an optional abort signal to cancel the request.
  */
 function define_endpoint<T extends readonly ApiParam[], R>(
   endpoint: ApiEndpoint,
   validator: Validator<R>,
   accepted_params: T,
   method: "DELETE" | "GET" | "PUT" = "GET",
-): (params: Pick<ApiParams, T[number]>) => Promise<R> {
-  return async (params) => {
+): (params: Pick<ApiParams, T[number]>, signal?: AbortSignal) => Promise<R> {
+  return async (params, signal) => {
     const url = api_url(endpoint, accepted_params, params);
-    return fetch_and_handle_api_call(url, { method }, validator);
+    return fetch_and_handle_api_call(
+      url,
+      { method, signal: signal ?? null },
+      validator,
+    );
   };
 }
 
@@ -165,10 +170,14 @@ function define_endpoint<T extends readonly ApiParam[], R>(
 function define_paramless_endpoint<R>(
   endpoint: ApiEndpoint,
   validator: Validator<R>,
-): () => Promise<R> {
-  return async () => {
+): (signal?: AbortSignal) => Promise<R> {
+  return async (signal) => {
     const url = api_url(endpoint);
-    return fetch_and_handle_api_call(url, { method: "GET" }, validator);
+    return fetch_and_handle_api_call(
+      url,
+      { method: "GET", signal: signal ?? null },
+      validator,
+    );
   };
 }
 
@@ -283,7 +292,7 @@ export const get_income_statement = define_endpoint(
 );
 export const get_journal_page = define_endpoint(
   "journal_page",
-  object({ journal: string, total_pages: number }),
+  object({ journal: html_fragment, total_pages: number }),
   [...filters_conversion_interval, "page", "order"],
 );
 export const get_ledger_data = define_paramless_endpoint(
@@ -347,8 +356,6 @@ export const put_attach_document: Put<{
   filename: string;
   entry_hash: string;
 }> = define_put_json("attach_document");
-export const put_format_source: Put<{ source: string }> =
-  define_put_json("format_source");
 const put_move: Put<{
   filename: string;
   account: string;
@@ -401,7 +408,7 @@ export async function delete_document(filename: string): Promise<boolean> {
 }
 
 /**
- * Save an array of entries, notify and reload.
+ * Save an array of entries and notify.
  * @param entries - an array of entries to save to the Beancount file.
  */
 export async function save_entries(
@@ -409,7 +416,6 @@ export async function save_entries(
 ): Promise<void> {
   try {
     const msg = await put_add_entries({ entries });
-    router.reload();
     notify(msg);
   } catch (error) {
     notify_err(error, (e) => `Saving failed: ${e.message}`);

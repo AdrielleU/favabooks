@@ -6,7 +6,7 @@
 
   import { url_for } from "../../helpers.ts";
   import type { KeySpec } from "../../keyboard-shortcuts.ts";
-  import { keyboardShortcut } from "../../keyboard-shortcuts.ts";
+  import { keyboard_shortcut } from "../../keyboard-shortcuts.ts";
   import { pathname } from "../../stores/url.ts";
   import Icon from "../Icon.svelte";
   import type { IconName } from "../icons.ts";
@@ -35,7 +35,7 @@
     class:selected
     class:with-icon={icon}
     {href}
-    {@attach keyboardShortcut(key)}
+    {@attach keyboard_shortcut(key)}
     data-remote={remote}
     aria-current={selected ? "page" : undefined}
   >

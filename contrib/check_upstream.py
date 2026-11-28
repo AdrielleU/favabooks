@@ -24,10 +24,10 @@ import argparse
 import json
 import subprocess
 import sys
+import tomllib
 import urllib.request
 from pathlib import Path
 
-import tomllib
 from packaging.requirements import Requirement
 from packaging.version import InvalidVersion
 from packaging.version import Version

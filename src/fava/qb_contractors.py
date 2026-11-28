@@ -365,7 +365,7 @@ def _save(
         if old is None:
             msg = "that record isn't in the books (any more)"
             raise ValidationError(msg)
-        _, sha256sum = get_entry_slice(old)
+        sha256sum = get_entry_slice(old).sha256sum
         indent = " " * ledger.fava_options.indent
         head = " ".join(f'"{_quote(v)}"' for v in values)
         source = f'{day} custom "{kind}" {head}' + "".join(
@@ -390,7 +390,7 @@ def _delete(kind: str, entry_hash: str) -> None:
     if old is None:
         msg = "that record isn't in the books (any more)"
         raise ValidationError(msg)
-    _, sha256sum = get_entry_slice(old)
+    sha256sum = get_entry_slice(old).sha256sum
     g.ledger.file.delete_entry_slice(entry_hash, sha256sum)
 
 

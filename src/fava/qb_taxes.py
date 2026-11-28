@@ -479,7 +479,8 @@ def put_qb_tax_classify(
         ledger.file.insert_entries(opens)
         ledger.load_file()
         txn = _entry(entry_hash)
-    source, sha256sum = get_entry_slice(txn)
+    entry_slice = get_entry_slice(txn)
+    source, sha256sum = entry_slice.slice, entry_slice.sha256sum
     indent = " " * ledger.fava_options.indent
     first, _, rest = source.partition("\n")
     lines = "".join(
@@ -533,7 +534,7 @@ def put_qb_tax_inputs(year: int, inputs: dict[str, str]) -> str:
     if len(existing) == 1:
         # One write, so an auto-reload never sees the inputs missing.
         current = existing[0]
-        _, sha256sum = get_entry_slice(current)
+        sha256sum = get_entry_slice(current).sha256sum
         indent = " " * ledger.fava_options.indent
         source = f'{current.date} custom "{INPUTS_TYPE}" "{year}"\n' + "".join(
             f'{indent}{key}: "{_quote(value)}"\n'
@@ -545,7 +546,7 @@ def put_qb_tax_inputs(year: int, inputs: dict[str, str]) -> str:
     else:
         # None yet, or duplicates from hand edits: start clean.
         for old in reversed(existing):
-            _, sha256sum = get_entry_slice(old)
+            sha256sum = get_entry_slice(old).sha256sum
             ledger.file.delete_entry_slice(hash_entry(old), sha256sum)
         entry = data.Custom(
             cast("dict[str, object]", meta),

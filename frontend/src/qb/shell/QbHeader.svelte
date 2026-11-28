@@ -5,7 +5,7 @@
 -->
 <script lang="ts">
   import { url_for } from "../../helpers.ts";
-  import { keyboardShortcut } from "../../keyboard-shortcuts.ts";
+  import { keyboard_shortcut } from "../../keyboard-shortcuts.ts";
   import { router } from "../../router.ts";
   import AccountPageTitle from "../../sidebar/AccountPageTitle.svelte";
   import FilterForm from "../../sidebar/FilterForm.svelte";
@@ -95,7 +95,7 @@
     hidden={!$has_changes}
     class="reload-page"
     title="The ledger changed on disk: reload"
-    {@attach keyboardShortcut("r")}
+    {@attach keyboard_shortcut("r")}
     onclick={router.reload}
   >
     Reload

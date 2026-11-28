@@ -220,7 +220,8 @@ export interface TaxResult {
   warnings: string[];
 }
 
-const clamp0 = (n: number) => (n > 0 ? n : 0);
+// `|| 0` keeps NaN (and -0) at 0, as the original `n > 0 ? n : 0` did.
+const clamp0 = (n: number) => Math.max(n, 0) || 0;
 
 export function money(n: number): string {
   const s = Math.abs(n).toLocaleString("en-US", {
