@@ -97,6 +97,8 @@ types = [
   "ty>=0.0.2",
   "typeguard>=4",
   "types-requests>=2.32.0.20250515",
+  # qb-fork: the `ocr` extra's import, so ty and mypy see it without the extra.
+  "pypdfium2>=4.30",
 ]
 
 [build-system]
