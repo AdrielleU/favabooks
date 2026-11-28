@@ -68,9 +68,9 @@
       {saved ? "Edit form" : read ? "Check what was read" : "Enter a form"}
     </h4>
     {#if path}
-      <a href={legal_file_url(path)} target="_blank" rel="noopener noreferrer"
-        ><Icon name="file-text" size={14} />{path}</a
-      >
+      <a href={legal_file_url(path)} target="_blank" rel="noopener noreferrer">
+        <Icon name="file-text" size={14} />{path}
+      </a>
     {/if}
   </div>
 
@@ -96,8 +96,9 @@
     <label>
       Form
       <select bind:value={form}>
-        {#each FORM_TYPES as type (type)}<option value={type}>{type}</option
-          >{/each}
+        {#each FORM_TYPES as type (type)}<option value={type}>
+            {type}
+          </option>{/each}
       </select>
     </label>
     <label>Employer / payer <input bind:value={payer} /></label>
@@ -134,8 +135,9 @@
 
   <div class="btns">
     <button type="submit" class="qb-primary" disabled={busy}>Save form</button>
-    <button type="button" class="qb-secondary" onclick={oncancel}>Cancel</button
-    >
+    <button type="button" class="qb-secondary" onclick={oncancel}>
+      Cancel
+    </button>
   </div>
 </form>
 

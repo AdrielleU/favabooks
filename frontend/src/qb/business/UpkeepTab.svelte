@@ -41,9 +41,10 @@
       </h3>
       <p>{u.body}</p>
       {#if u.link}
-        <a href={u.link.href} target="_blank" rel="noopener noreferrer"
-          >{u.link.label} <Icon name="external-link" size={13} /></a
-        >
+        <a href={u.link.href} target="_blank" rel="noopener noreferrer">
+          {u.link.label}
+          <Icon name="external-link" size={13} />
+        </a>
       {/if}
     </section>
   {/each}
@@ -57,9 +58,10 @@
       <h3>{u.title}</h3>
       <p>{u.body}</p>
       {#if u.link}
-        <a href={u.link.href} target="_blank" rel="noopener noreferrer"
-          >{u.link.label} <Icon name="external-link" size={13} /></a
-        >
+        <a href={u.link.href} target="_blank" rel="noopener noreferrer">
+          {u.link.label}
+          <Icon name="external-link" size={13} />
+        </a>
       {/if}
     </section>
   {/each}

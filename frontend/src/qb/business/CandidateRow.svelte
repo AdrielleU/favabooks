@@ -54,14 +54,18 @@
       disabled={busy}
       onclick={() => {
         onbook({ ...choice });
-      }}>Book as income tax</button
+      }}
     >
+      Book as income tax
+    </button>
     <button
       type="button"
       class="qb-secondary"
       disabled={busy}
-      onclick={ondismiss}>Not income tax</button
+      onclick={ondismiss}
     >
+      Not income tax
+    </button>
   </div>
 </li>
 

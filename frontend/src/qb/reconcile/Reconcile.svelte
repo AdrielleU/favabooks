@@ -167,11 +167,11 @@
         <input type="date" bind:value={form_date} required />
       </label>
       <label>
-        <span class="cap"
-          >{is_card
+        <span class="cap">
+          {is_card
             ? "Statement balance (amount you owe)"
-            : "Statement ending balance"}</span
-        >
+            : "Statement ending balance"}
+        </span>
         <input
           type="text"
           inputmode="decimal"
@@ -183,11 +183,11 @@
       <div class="info">
         <span class="cap">Beginning balance</span>
         <strong>{show(beginning)}</strong>
-        <span class="muted"
-          >{rec.history.length
+        <span class="muted">
+          {rec.history.length
             ? "From your last reconciliation"
-            : "First reconciliation: starts at zero"}</span
-        >
+            : "First reconciliation: starts at zero"}
+        </span>
       </div>
       <div class="go">
         <button type="submit" class="qb-primary" disabled={!!form_problem}>
@@ -227,11 +227,12 @@
       <a
         class="button qb-primary"
         href={$url_for("qb_reconcile/", { account_name })}
-        >Reconcile next statement</a
       >
-      <a class="link" href={$url_for("qb_register/", { account_name })}
-        >Open register</a
-      >
+        Reconcile next statement
+      </a>
+      <a class="link" href={$url_for("qb_register/", { account_name })}>
+        Open register
+      </a>
     </div>
   </div>
 {:else if rec}
@@ -244,9 +245,9 @@
     <div>
       <span class="cap">Cleared balance</span>
       <strong>{show(cleared)}</strong>
-      <small class="muted"
-        >{show(beginning)} beginning + {ticked.length} ticked</small
-      >
+      <small class="muted">
+        {show(beginning)} beginning + {ticked.length} ticked
+      </small>
     </div>
     <div class="op">=</div>
     <div class="diff" class:zero={diff === 0}>
@@ -262,9 +263,9 @@
       >
         Finish now
       </button>
-      <a href={$url_for("qb_reconcile/", { account_name })} class="link"
-        >Edit statement info</a
-      >
+      <a href={$url_for("qb_reconcile/", { account_name })} class="link">
+        Edit statement info
+      </a>
     </div>
   </div>
 
@@ -318,26 +319,26 @@
                 />
               </td>
               <td class="date">
-                <label class="row-label" for="r-{row.entry_hash}"
-                  >{short_date(row.date)}</label
-                >
+                <label class="row-label" for="r-{row.entry_hash}">
+                  {short_date(row.date)}
+                </label>
               </td>
-              <td
-                ><label class="row-label" for="r-{row.entry_hash}"
-                  >{row.payee}</label
-                ></td
-              >
+              <td>
+                <label class="row-label" for="r-{row.entry_hash}">
+                  {row.payee}
+                </label>
+              </td>
               <td class="desc">
-                <label class="row-label" for="r-{row.entry_hash}"
-                  >{row.narration}</label
-                >
+                <label class="row-label" for="r-{row.entry_hash}">
+                  {row.narration}
+                </label>
               </td>
-              <td class="num"
-                >{row.amount < 0 ? money(-row.amount, currency) : ""}</td
-              >
-              <td class="num"
-                >{row.amount > 0 ? money(row.amount, currency) : ""}</td
-              >
+              <td class="num">
+                {row.amount < 0 ? money(-row.amount, currency) : ""}
+              </td>
+              <td class="num">
+                {row.amount > 0 ? money(row.amount, currency) : ""}
+              </td>
             </tr>
           {/each}
         </tbody>

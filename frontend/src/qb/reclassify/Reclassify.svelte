@@ -149,8 +149,9 @@
           }}
         >
           <span class="chip-name">{leaf(c.account)}</span>
-          <span class="chip-meta">{c.count} · {money(c.total, c.currency)}</span
-          >
+          <span class="chip-meta">
+            {c.count} · {money(c.total, c.currency)}
+          </span>
         </button>
       {/each}
     </div>
@@ -212,8 +213,10 @@
           class="link"
           onclick={() => {
             pick(search.account_name);
-          }}>Clear filters</button
+          }}
         >
+          Clear filters
+        </button>
       {/if}
     </form>
   </section>
@@ -234,16 +237,20 @@
           disabled={all_selected}
           onclick={() => {
             select_all(true);
-          }}>Select all</button
+          }}
         >
+          Select all
+        </button>
         <button
           type="button"
           class="qb-secondary small"
           disabled={!selected_hashes.length}
           onclick={() => {
             select_all(false);
-          }}>Clear selection</button
+          }}
         >
+          Clear selection
+        </button>
       </div>
     {/if}
   </section>
@@ -334,8 +341,10 @@
         class="link"
         onclick={() => {
           select_all(false);
-        }}>Cancel</button
+        }}
       >
+        Cancel
+      </button>
       {#if quick_targets.length}
         <span class="quick">
           <span class="muted">Quick pick:</span>
@@ -347,8 +356,10 @@
               title={target}
               onclick={() => {
                 move_to = target;
-              }}>{leaf(target)}</button
+              }}
             >
+              {leaf(target)}
+            </button>
           {/each}
         </span>
       {/if}

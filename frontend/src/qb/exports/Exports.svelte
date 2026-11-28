@@ -97,9 +97,9 @@
 <section class="qb-card">
   <div class="section-head">
     <h2><span class="step-no">1</span> Before you send</h2>
-    <span class="progress" class:done={ready === checks.length}
-      >{ready} of {checks.length} ready</span
-    >
+    <span class="progress" class:done={ready === checks.length}>
+      {ready} of {checks.length} ready
+    </span>
   </div>
   <ul class="checks">
     {#each checks as c (c.key)}
@@ -158,45 +158,48 @@
     <li>
       <div class="text">
         <strong>Transaction list</strong>
-        <span class="muted"
-          >Every transaction in {year} with category, payment account and receipt
-          name. Export it from the page.</span
-        >
+        <span class="muted">
+          Every transaction in {year} with category, payment account and receipt name.
+          Export it from the page.
+        </span>
       </div>
       <div class="links">
         <a
           class="button qb-secondary small"
           href={$url_for("qb_transactions/", { period: year.toString() })}
-          >View</a
         >
+          View
+        </a>
       </div>
     </li>
     <li>
       <div class="text">
         <strong>Vendors and 1099s</strong>
-        <span class="muted"
-          >Spending per vendor and bank or check payments for 1099-NEC review.</span
-        >
+        <span class="muted">
+          Spending per vendor and bank or check payments for 1099-NEC review.
+        </span>
       </div>
       <div class="links">
         <a
           class="button qb-secondary small"
-          href={$url_for("qb_vendors/", { period: year.toString() })}>View</a
+          href={$url_for("qb_vendors/", { period: year.toString() })}
         >
+          View
+        </a>
       </div>
     </li>
     <li>
       <div class="text">
         <strong>Receipts</strong>
-        <span class="muted"
-          >Your receipts are in the ledger's documents folder, filed by account;
-          send that folder (or this year's files in it) along.</span
-        >
+        <span class="muted">
+          Your receipts are in the ledger's documents folder, filed by account;
+          send that folder (or this year's files in it) along.
+        </span>
       </div>
       <div class="links">
-        <a class="button qb-secondary small" href={$url_for("documents/")}
-          >Open</a
-        >
+        <a class="button qb-secondary small" href={$url_for("documents/")}>
+          Open
+        </a>
       </div>
     </li>
   </ul>
@@ -220,10 +223,10 @@
         bind:group={qbo_mode}
         onchange={() => (qbo = null)}
       />
-      <span
-        ><strong>Every transaction</strong> in {year}, one journal entry each
-        (plus opening balances from earlier years)</span
-      >
+      <span>
+        <strong>Every transaction</strong> in {year}, one journal entry each
+        (plus opening balances from earlier years)
+      </span>
     </label>
     <label>
       <input
@@ -233,10 +236,10 @@
         bind:group={qbo_mode}
         onchange={() => (qbo = null)}
       />
-      <span
-        ><strong>Year-end balances only</strong>: one journal entry with every
-        balance on {year}-12-31, to start a QuickBooks file from there</span
-      >
+      <span>
+        <strong>Year-end balances only</strong>: one journal entry with every
+        balance on {year}-12-31, to start a QuickBooks file from there
+      </span>
     </label>
   </div>
   {#if !qbo}
@@ -254,14 +257,14 @@
         <li>
           <div class="text">
             <strong>{name}</strong>
-            <span class="muted"
-              >{counts[i]} · In QuickBooks: Settings → Import data → {[
+            <span class="muted">
+              {counts[i]} · In QuickBooks: Settings → Import data → {[
                 "Chart of accounts",
                 "Customers",
                 "Vendors",
                 "Journal entries",
-              ][i]}</span
-            >
+              ][i]}
+            </span>
           </div>
           <button
             type="button"

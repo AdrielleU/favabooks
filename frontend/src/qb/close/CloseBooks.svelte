@@ -84,22 +84,26 @@
   {#if info.closed_through}
     {#if confirm_reopen}
       <div class="confirm">
-        <span
-          >{info.history[1]
+        <span>
+          {info.history[1]
             ? `Reopen everything after ${short_date(info.history[1].date)}?`
-            : "Reopen the books? Everything becomes editable again."}</span
-        >
+            : "Reopen the books? Everything becomes editable again."}
+        </span>
         <button
           type="button"
           class="qb-secondary"
-          onclick={() => (confirm_reopen = false)}>Cancel</button
+          onclick={() => (confirm_reopen = false)}
         >
+          Cancel
+        </button>
         <button
           type="button"
           class="qb-primary danger"
           disabled={busy}
-          onclick={reopen}>Reopen</button
+          onclick={reopen}
         >
+          Reopen
+        </button>
       </div>
     {:else}
       <button
@@ -145,9 +149,9 @@
   <div class="qb-card">
     <h3>
       Before you close {year}
-      <span class="pill" class:done={open_items.length === 0}
-        >{checks.length - open_items.length} of {checks.length} ready</span
-      >
+      <span class="pill" class:done={open_items.length === 0}>
+        {checks.length - open_items.length} of {checks.length} ready
+      </span>
     </h3>
     <ul class="checks">
       {#each checks as c (c.key)}
@@ -173,11 +177,11 @@
   <div class="qb-card table-card">
     <table>
       <thead>
-        <tr
-          ><th>Closed through</th><th>Note</th><th class="num"
-            >Balance checks</th
-          ></tr
-        >
+        <tr>
+          <th>Closed through</th><th>Note</th><th class="num">
+            Balance checks
+          </th>
+        </tr>
       </thead>
       <tbody>
         {#each info.history as h (h.entry_hash)}

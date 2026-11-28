@@ -153,8 +153,10 @@
           class="link"
           onclick={() => {
             preview = null;
-          }}>Choose another file</button
+          }}
         >
+          Choose another file
+        </button>
       </p>
 
       <h3>Columns</h3>
@@ -204,21 +206,23 @@
                 <td>{r.party}</td>
                 <td class="nowrap">{r.date ? short_date(r.date) : ""}</td>
                 <td class="nowrap">{r.due ? short_date(r.due) : ""}</td>
-                <td class="num"
-                  >{r.amount === null
+                <td class="num">
+                  {r.amount === null
                     ? ""
-                    : money(r.amount, r.currency || "USD")}</td
-                >
-                <td class="num"
-                  >{r.paid ? money(r.paid, r.currency || "USD") : ""}</td
-                >
+                    : money(r.amount, r.currency || "USD")}
+                </td>
+                <td class="num">
+                  {r.paid ? money(r.paid, r.currency || "USD") : ""}
+                </td>
                 <td>
-                  <span class="state {r.state}" title={r.problem}
-                    >{STATE_LABEL[r.state] ?? r.state}</span
-                  >
+                  <span class="state {r.state}" title={r.problem}>
+                    {STATE_LABEL[r.state] ?? r.state}
+                  </span>
                   {#if r.problem && r.state !== "duplicate"}<span
-                      class="muted small block">{r.problem}</span
-                    >{/if}
+                      class="muted small block"
+                    >
+                      {r.problem}
+                    </span>{/if}
                 </td>
               </tr>
             {/each}
@@ -238,11 +242,11 @@
         {#if paid_rows.length}
           <label class="check">
             <input type="checkbox" bind:checked={record_payments} />
-            <span
-              >Also record the {paid_rows.length} payment{paid_rows.length === 1
+            <span>
+              Also record the {paid_rows.length} payment{paid_rows.length === 1
                 ? ""
-                : "s"} marked paid, {text.paid_with_label}</span
-            >
+                : "s"} marked paid, {text.paid_with_label}
+            </span>
             <select bind:value={payment_account} disabled={!record_payments}>
               {#each money_accounts as a (a)}
                 <option value={a}>{$account_option(a)}</option>
@@ -262,9 +266,9 @@
       {#if preview && missing.length}
         <span class="warn">Choose a column for {missing.join(", ")}.</span>
       {/if}
-      <button type="button" class="qb-secondary" onclick={onclose}
-        >Cancel</button
-      >
+      <button type="button" class="qb-secondary" onclick={onclose}>
+        Cancel
+      </button>
       {#if preview}
         <button
           type="button"

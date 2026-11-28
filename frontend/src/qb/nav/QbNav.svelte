@@ -124,15 +124,18 @@
         type="button"
         onclick={() => {
           inbox_help_open.set(true);
-        }}><Icon name="folder" />Add files to the inbox</button
+        }}
       >
+        <Icon name="folder" />Add files to the inbox
+      </button>
       <a href={$url_for("import/")}><Icon name="upload" />Import bank file</a>
       <a href={$url_for("qb_review/")}><Icon name="inbox" />Review imports</a>
-      <a href={$url_for("qb_banks/")}
-        ><Icon name="landmark" />Add a bank or card account</a
-      >
-      <a href={$url_for("documents/")}><Icon name="folder" />Upload a receipt</a
-      >
+      <a href={$url_for("qb_banks/")}>
+        <Icon name="landmark" />Add a bank or card account
+      </a>
+      <a href={$url_for("documents/")}>
+        <Icon name="folder" />Upload a receipt
+      </a>
     </div>
   {/if}
 </div>
@@ -277,8 +280,9 @@
         <ul class="submenu">
           {#each user_queries as { query_string, name } (query_string)}
             <li>
-              <a href={$url_for("query/", { query_string })}>{truncate(name)}</a
-              >
+              <a href={$url_for("query/", { query_string })}>
+                {truncate(name)}
+              </a>
             </li>
           {/each}
         </ul>

@@ -121,8 +121,9 @@
       href={ZOHO_SIGN}
       target="_blank"
       rel="noopener noreferrer"
-      >Zoho Sign <Icon name="external-link" size={13} /></a
     >
+      Zoho Sign <Icon name="external-link" size={13} />
+    </a>
     <label class="button qb-primary upload" class:disabled={busy}>
       <Icon name="upload" size={15} /> Add signed PDF
       <input
@@ -193,20 +194,23 @@
                 href={legal_file_url(file.path)}
                 target="_blank"
                 rel="noopener noreferrer"
-                ><Icon name="file-text" size={14} />{file.name}</a
               >
-              <span class="muted small"
-                >{file.path} · {file_size(file.size)} · {short_date(
+                <Icon name="file-text" size={14} />{file.name}
+              </a>
+              <span class="muted small">
+                {file.path} · {file_size(file.size)} · {short_date(
                   file.modified,
-                )}</span
-              >
+                )}
+              </span>
               <button
                 type="button"
                 class="qb-primary"
                 onclick={() => {
                   editing = { path: file.path, contract: null };
-                }}>Record</button
+                }}
               >
+                Record
+              </button>
             </li>
           {/each}
         </ul>
@@ -239,10 +243,10 @@
       {#if shown.length}
         <table>
           <thead>
-            <tr
-              ><th>With</th><th>Document</th><th>Signed</th><th>Expires</th><th
-              ></th></tr
-            >
+            <tr>
+              <th>With</th><th>Document</th><th>Signed</th><th>Expires</th><th
+              ></th>
+            </tr>
           </thead>
           <tbody>
             {#each shown as c (c.entry_hash)}
@@ -251,20 +255,20 @@
               <tr class="s-{s}">
                 <td>
                   <strong>{c.fields.counterparty}</strong>
-                  {#if s !== "active"}<span class="badge b-{s}"
-                      >{STATUS_TEXT[s]}</span
-                    >{/if}
-                  {#if c.fields.value}<br /><span class="muted small"
-                      >{c.fields.value}</span
-                    >{/if}
+                  {#if s !== "active"}<span class="badge b-{s}">
+                      {STATUS_TEXT[s]}
+                    </span>{/if}
+                  {#if c.fields.value}<br /><span class="muted small">
+                      {c.fields.value}
+                    </span>{/if}
                 </td>
                 <td>
                   {t.template?.title ??
                     c.fields.title ??
                     c.fields.template ??
                     "—"}
-                  <br /><span class="muted small"
-                    >{c.fields.template ?? ""}{c.fields.template_version !==
+                  <br /><span class="muted small">
+                    {c.fields.template ?? ""}{c.fields.template_version !==
                       undefined && c.fields.template_version !== ""
                       ? ` v${c.fields.template_version}`
                       : ""}{c.fields.variant !== undefined &&
@@ -273,42 +277,50 @@
                       : ""}{c.fields.signed_via !== undefined &&
                     c.fields.signed_via !== ""
                       ? ` · ${c.fields.signed_via}`
-                      : ""}</span
-                  >
-                  {#if t.outdated}<br /><span class="small note"
-                      >Template is now v{t.template?.version}</span
-                    >{/if}
+                      : ""}
+                  </span>
+                  {#if t.outdated}<br /><span class="small note">
+                      Template is now v{t.template?.version}
+                    </span>{/if}
                 </td>
                 <td class="nowrap">{short_date(c.date)}</td>
                 <td class="nowrap">
                   {date_text(c.fields.expires)}
                   {#if c.fields.renewal === "auto"}<br /><span
-                      class="muted small">auto-renews</span
-                    >{/if}
+                      class="muted small"
+                    >
+                      auto-renews
+                    </span>{/if}
                 </td>
-                <td class="actions"
-                  ><div>
+                <td class="actions">
+                  <div>
                     {#if c.exists}
                       <a
                         href={legal_file_url(c.path)}
                         target="_blank"
-                        rel="noopener noreferrer">Open</a
+                        rel="noopener noreferrer"
                       >
+                        Open
+                      </a>
                     {/if}
                     <button
                       type="button"
                       class="link"
                       onclick={() => {
                         editing = { path: c.path, contract: c };
-                      }}>Edit</button
+                      }}
                     >
+                      Edit
+                    </button>
                     <button
                       type="button"
                       class="link"
-                      onclick={async () => remove(c)}>Remove</button
+                      onclick={async () => remove(c)}
                     >
-                  </div></td
-                >
+                      Remove
+                    </button>
+                  </div>
+                </td>
               </tr>
             {/each}
           </tbody>
@@ -331,15 +343,15 @@
               <li>
                 <div>
                   <strong>{t.title}</strong>
-                  <span class="muted small"
-                    >{t.id}{t.version ? ` · v${t.version}` : ""}{t.standard
+                  <span class="muted small">
+                    {t.id}{t.version ? ` · v${t.version}` : ""}{t.standard
                       ? ` · ${t.standard}`
-                      : ""}</span
-                  >
+                      : ""}
+                  </span>
                   {#if t.signers.length}
-                    <span class="muted small"
-                      >Signed by {t.signers.join(" and ")}</span
-                    >
+                    <span class="muted small">
+                      Signed by {t.signers.join(" and ")}
+                    </span>
                   {/if}
                 </div>
                 <div class="links">
@@ -349,16 +361,17 @@
                         href={legal_file_url(file.path)}
                         target="_blank"
                         rel="noopener noreferrer"
-                        >{file.variant === "dba"
+                      >
+                        {file.variant === "dba"
                           ? "PDF (d/b/a)"
                           : file.variant === "llc"
                             ? "PDF (LLC)"
-                            : "PDF"}</a
-                      >
+                            : "PDF"}
+                      </a>
                     {:else}
-                      <span class="muted small" title={file.path}
-                        >{file.variant}: not built</span
-                      >
+                      <span class="muted small" title={file.path}>
+                        {file.variant}: not built
+                      </span>
                     {/if}
                   {/each}
                 </div>

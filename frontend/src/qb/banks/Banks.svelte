@@ -106,9 +106,10 @@
       <h2>Turn on bank &amp; card imports</h2>
       {#if setup.status === "custom"}
         <p>
-          This ledger has its own import config (<code>{setup.config_file}</code
-          >). Turning this on adds one line to it so accounts you connect here
-          are loaded as well; your existing importers keep working.
+          This ledger has its own import config (<code>
+            {setup.config_file}
+          </code>). Turning this on adds one line to it so accounts you connect
+          here are loaded as well; your existing importers keep working.
         </p>
       {:else}
         <p>
@@ -152,21 +153,22 @@
         </div>
         <p class="posts">Posts to <code>{c.account}</code></p>
         <div class="chips">
-          <span class="chip"
-            >{c.kind === "custom"
+          <span class="chip">
+            {c.kind === "custom"
               ? "Custom column mapping"
               : c.kind === "stripe"
                 ? "Stripe payout report"
-                : `${view.bank} CSV (built-in)`}</span
-          >
-          {#if c.filename}<span class="chip"
-              >File name contains {c.filename}</span
-            >{/if}
-          {#if c.skip_stripe}<span class="chip">Leaves out Stripe payouts</span
-            >{/if}
-          {#if c.kind === "stripe"}<span class="chip"
-              >Payouts to {c.payout_account}</span
-            >{/if}
+                : `${view.bank} CSV (built-in)`}
+          </span>
+          {#if c.filename}<span class="chip">
+              File name contains {c.filename}
+            </span>{/if}
+          {#if c.skip_stripe}<span class="chip">
+              Leaves out Stripe payouts
+            </span>{/if}
+          {#if c.kind === "stripe"}<span class="chip">
+              Payouts to {c.payout_account}
+            </span>{/if}
         </div>
         <p class="meta muted">
           {view.last_date
@@ -182,9 +184,9 @@
           </p>
         {/if}
         <div class="actions">
-          <a class="button qb-primary small" href={$url_for("import/")}
-            >Import file</a
-          >
+          <a class="button qb-primary small" href={$url_for("import/")}>
+            Import file
+          </a>
           <button
             type="button"
             class="link"
@@ -206,8 +208,10 @@
           <button
             type="button"
             class="link danger"
-            onclick={async () => remove(c)}>Disconnect</button
+            onclick={async () => remove(c)}
           >
+            Disconnect
+          </button>
         </div>
       </div>
     {/each}
@@ -224,13 +228,13 @@
         <li>
           <Icon name="file-spreadsheet" size={16} />
           <span class="file">{f.basename}</span>
-          <span class="muted"
-            >{guess
+          <span class="muted">
+            {guess
               ? `Looks like ${guess.bank}, ${guess.kind}`
               : f.header.length
                 ? "Unknown layout"
-                : "Not a CSV statement"}</span
-          >
+                : "Not a CSV statement"}
+          </span>
           {#if f.header.length || guess}
             <button
               type="button"
@@ -251,31 +255,28 @@
   {#if setup.config_file}
     <p class="muted">
       Settings are saved in <code>favabooks-import.json</code> next to
-      <code>{setup.config_file}</code>. Files are read from {#each setup.import_dirs as dir (dir)}<code
-          >{dir}</code
-        >
+      <code>{setup.config_file}</code>. Files are read from {#each setup.import_dirs as dir (dir)}<code>
+          {dir}
+        </code>
       {/each}.
     </p>
   {/if}
   <table>
-    <thead
-      ><tr
-        ><th>Bank</th><th>Account types</th><th>Download in online banking</th
-        ></tr
-      ></thead
-    >
+    <thead>
+      <tr>
+        <th>Bank</th><th>Account types</th><th>Download in online banking</th>
+      </tr>
+    </thead>
     <tbody>
       {#each setup.banks as b (b.bank)}
         <tr>
           <td><strong>{b.bank}</strong></td>
-          <td
-            >{#each b.formats as f (f.key)}<span class="chip"
-                >{f.kind}{f.confidence === "unverified"
-                  ? " (unverified)"
-                  : ""}</span
-              >
-            {/each}</td
-          >
+          <td>
+            {#each b.formats as f (f.key)}<span class="chip">
+                {f.kind}{f.confidence === "unverified" ? " (unverified)" : ""}
+              </span>
+            {/each}
+          </td>
           <td class="muted">{b.formats[0]?.download ?? ""}</td>
         </tr>
       {/each}

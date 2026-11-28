@@ -57,9 +57,9 @@
   <div class="options">{@render options()}</div>
   <div class="actions">
     {#if charts}
-      <button type="button" class="link" onclick={toggle_charts}
-        >{show_charts ? "Hide charts" : "Show charts"}</button
-      >
+      <button type="button" class="link" onclick={toggle_charts}>
+        {show_charts ? "Hide charts" : "Show charts"}
+      </button>
     {/if}
     {#if onexpand && oncollapse}
       <button type="button" class="link" onclick={oncollapse}>Collapse</button>

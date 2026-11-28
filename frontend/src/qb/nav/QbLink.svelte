@@ -43,8 +43,9 @@
     <span class="name">{name}</span>
     {#if soon}<span class="soon">Soon</span>{/if}
     {#if bubble && bubble[0] > 0}
-      <span class="bubble" class:error={bubble[1] === "error"}>{bubble[0]}</span
-      >
+      <span class="bubble" class:error={bubble[1] === "error"}>
+        {bubble[0]}
+      </span>
     {/if}
   </a>
   {@render children?.()}

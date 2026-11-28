@@ -165,9 +165,9 @@
       class:active={only === ""}
       onclick={() => (only = "")}
     >
-      <span class="card-label"
-        ><Icon name="inbox" size={16} /> All accounts</span
-      >
+      <span class="card-label">
+        <Icon name="inbox" size={16} /> All accounts
+      </span>
       <strong>{review.rows.length}</strong>
       <span class="muted">to review</span>
     </button>
@@ -241,9 +241,9 @@
           Apply &amp; accept
         </button>
       {:else}
-        <span class="tab"
-          >For review <span class="count">{rows.length}</span></span
-        >
+        <span class="tab">
+          For review <span class="count">{rows.length}</span>
+        </span>
         <span class="muted">
           {only ? leaf(only) : "All accounts"} · within the header filters
         </span>

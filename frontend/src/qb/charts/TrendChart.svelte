@@ -95,9 +95,9 @@
       {#each y.ticks(5) as tick (tick)}
         <g transform={`translate(0,${y(tick).toString()})`}>
           <line x2={inner_w} class:zero={tick === 0} class="grid" />
-          <text x="-8" dy="0.32em" text-anchor="end"
-            >{format ? format(tick) : money_short(tick, currency)}</text
-          >
+          <text x="-8" dy="0.32em" text-anchor="end">
+            {format ? format(tick) : money_short(tick, currency)}
+          </text>
         </g>
       {/each}
       {#each labels as label, i (i)}
@@ -119,8 +119,10 @@
               class="x"
               x={x.bandwidth() / 2}
               y={inner_h + 18}
-              text-anchor="middle">{label}</text
+              text-anchor="middle"
             >
+              {label}
+            </text>
           {/if}
         </g>
       {/each}
@@ -168,11 +170,11 @@
     >
       <strong>{labels[at]}</strong>
       {#each series as s (s.key)}
-        <span
-          ><i style:background={s.color}></i>{s.label}: {format
+        <span>
+          <i style:background={s.color}></i>{s.label}: {format
             ? format(values[s.key]?.[at] ?? 0)
-            : money(values[s.key]?.[at] ?? 0, currency)}</span
-        >
+            : money(values[s.key]?.[at] ?? 0, currency)}
+        </span>
       {/each}
       {#if onselect}<em>Click to see this period</em>{/if}
     </div>

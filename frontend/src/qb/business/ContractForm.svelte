@@ -81,9 +81,9 @@
 <form class="qb-card form" onsubmit={save}>
   <div class="top">
     <h3>{contract ? "Edit record" : "Record a signed document"}</h3>
-    <a href={legal_file_url(path)} target="_blank" rel="noopener noreferrer"
-      ><Icon name="file-text" size={14} />{path}</a
-    >
+    <a href={legal_file_url(path)} target="_blank" rel="noopener noreferrer">
+      <Icon name="file-text" size={14} />{path}
+    </a>
   </div>
   <div class="grid">
     <label class="wide">
@@ -122,13 +122,13 @@
         <select bind:value={f.variant}>
           <option value="">—</option>
           {#each chosen.files as file (file.variant)}
-            <option value={file.variant}
-              >{file.variant === "dba"
+            <option value={file.variant}>
+              {file.variant === "dba"
                 ? "d/b/a name"
                 : file.variant === "llc"
                   ? "LLC legal name"
-                  : file.variant}</option
-            >
+                  : file.variant}
+            </option>
           {/each}
         </select>
       </label>
@@ -166,18 +166,16 @@
       Envelope / request ID
       <input bind:value={f.envelope} placeholder="From Zoho Sign" />
     </label>
-    <label
-      >Contract value <input
-        bind:value={f.value}
-        placeholder="$1,200/month"
-      /></label
-    >
+    <label>
+      Contract value <input bind:value={f.value} placeholder="$1,200/month" />
+    </label>
     <label class="wide">Note <input bind:value={f.note} /></label>
   </div>
   <div class="btns">
     <button type="submit" class="qb-primary" disabled={busy}>Save</button>
-    <button type="button" class="qb-secondary" onclick={oncancel}>Cancel</button
-    >
+    <button type="button" class="qb-secondary" onclick={oncancel}>
+      Cancel
+    </button>
   </div>
   <p class="muted">
     Saved in the ledger with the file's fingerprint (SHA-256), so a PDF that

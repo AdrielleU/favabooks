@@ -19,9 +19,9 @@
   class:num
   aria-sort={active ? (descending ? "descending" : "ascending") : "none"}
 >
-  <button type="button" onclick={onsort}
-    >{label}{active ? (descending ? " ↓" : " ↑") : ""}</button
-  >
+  <button type="button" onclick={onsort}>
+    {label}{active ? (descending ? " ↓" : " ↑") : ""}
+  </button>
 </th>
 
 <style>

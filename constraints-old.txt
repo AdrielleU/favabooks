@@ -105,6 +105,8 @@ pyexcel-ods3==0.6.0
     # via fava (pyproject.toml)
 pyexcel-xlsx==0.6.0
     # via fava (pyproject.toml)
+pypdf==6.0.0
+    # via fava (pyproject.toml)
 pytest==8.0.2
     # via
     #   -c (workspace)

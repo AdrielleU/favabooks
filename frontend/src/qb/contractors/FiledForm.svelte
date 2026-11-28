@@ -69,15 +69,16 @@
 
 <form class="filed" onsubmit={save}>
   <label>Filed on <input type="date" bind:value={date} required /></label>
-  <label>Box 1 amount <input bind:value={f.amount} inputmode="decimal" /></label
-  >
-  <label
-    >Box 4 withheld <input
+  <label>
+    Box 1 amount <input bind:value={f.amount} inputmode="decimal" />
+  </label>
+  <label>
+    Box 4 withheld <input
       bind:value={f.withheld}
       inputmode="decimal"
       placeholder="0.00"
-    /></label
-  >
+    />
+  </label>
   <label>
     Filed with
     <select bind:value={f.method}>
@@ -88,20 +89,18 @@
     </select>
   </label>
   <label>Confirmation <input bind:value={f.confirmation} /></label>
-  <label
-    >Copy sent to contractor <input
-      type="date"
-      bind:value={f.recipient_sent}
-    /></label
-  >
+  <label>
+    Copy sent to contractor <input type="date" bind:value={f.recipient_sent} />
+  </label>
   <div class="btns">
     <button type="submit" class="qb-primary" disabled={busy}>Save</button>
-    <button type="button" class="qb-secondary" onclick={oncancel}>Cancel</button
-    >
+    <button type="button" class="qb-secondary" onclick={oncancel}>
+      Cancel
+    </button>
     {#if c.filed}
-      <button type="button" class="link" disabled={busy} onclick={remove}
-        >Not filed after all</button
-      >
+      <button type="button" class="link" disabled={busy} onclick={remove}>
+        Not filed after all
+      </button>
     {/if}
   </div>
 </form>

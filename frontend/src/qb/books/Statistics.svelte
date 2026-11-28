@@ -51,11 +51,11 @@
 <div class="cards">
   <a class="qb-card stat" href={$url_for("qb_transactions/")}>
     <span>Transactions</span><strong>{data.transactions}</strong>
-    <small class="muted"
-      >{data.first_date && data.last_date
+    <small class="muted">
+      {data.first_date && data.last_date
         ? `${short_date(data.first_date)} – ${short_date(data.last_date)}`
-        : "None yet"}</small
-    >
+        : "None yet"}
+    </small>
   </a>
   <a
     class="qb-card stat"
@@ -112,17 +112,18 @@
     <p class="muted small">
       When each account last had a transaction. One that's been quiet for more
       than {QUIET} days may have missed an import.
-      {#if quiet.length}<strong class="warn">{quiet.length} to check.</strong
-        >{/if}
+      {#if quiet.length}<strong class="warn">
+          {quiet.length} to check.
+        </strong>{/if}
     </p>
     <table>
       <tbody>
         {#each data.accounts as a (a.account)}
           <tr>
             <td>
-              <a href={$url_for("qb_register/", { account_name: a.account })}
-                >{$account_label(a.account)}</a
-              >
+              <a href={$url_for("qb_register/", { account_name: a.account })}>
+                {$account_label(a.account)}
+              </a>
             </td>
             <td class="num">{a.postings}</td>
             <td class="nowrap">
@@ -166,9 +167,9 @@
         {#each postings as [account, n] (account)}
           <tr>
             <td>
-              <a href={$url_for("qb_transactions/", { account })}
-                >{$account_label(account)}</a
-              >
+              <a href={$url_for("qb_transactions/", { account })}>
+                {$account_label(account)}
+              </a>
             </td>
             <td class="num">{n}</td>
           </tr>
@@ -176,11 +177,11 @@
       </tbody>
     </table>
     {#if data.postings.length > 12}
-      <button type="button" class="link" onclick={() => (show_all = !show_all)}
-        >{show_all
+      <button type="button" class="link" onclick={() => (show_all = !show_all)}>
+        {show_all
           ? "Show fewer"
-          : `Show all ${data.postings.length.toString()}`}</button
-      >
+          : `Show all ${data.postings.length.toString()}`}
+      </button>
     {/if}
   </div>
 </div>

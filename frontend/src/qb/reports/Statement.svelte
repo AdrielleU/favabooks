@@ -59,17 +59,19 @@
               aria-expanded={!row.collapsed}
               onclick={() => {
                 ontoggle(row.account);
-              }}>{row.collapsed ? "▸" : "▾"}</button
+              }}
             >
+              {row.collapsed ? "▸" : "▾"}
+            </button>
           {/if}
           {row.label}
         </td>
         {#each row.amounts as n, i (i)}
           <td class="num" class:negative={row.kind === "line" && n < 0}>
             {#if row.account && n !== 0}
-              <a href={drill(row.account, i)} title="Show transactions"
-                >{fmt(n)}</a
-              >
+              <a href={drill(row.account, i)} title="Show transactions">
+                {fmt(n)}
+              </a>
             {:else if row.kind === "total" || row.kind === "line" || n !== 0}
               {fmt(n)}
             {/if}

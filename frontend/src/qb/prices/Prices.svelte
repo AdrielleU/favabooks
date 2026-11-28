@@ -122,9 +122,9 @@
                 <span class="badge bad">Needs a price</span>
               {/if}
             </td>
-            <td class="num"
-              >{c.postings ? `${c.postings.toString()} postings` : "—"}</td
-            >
+            <td class="num">
+              {c.postings ? `${c.postings.toString()} postings` : "—"}
+            </td>
             <td>{c.last_used ? short_date(c.last_used) : "—"}</td>
             <td class="num">
               {#if c.latest}
@@ -149,8 +149,10 @@
                 onclick={(e) => {
                   e.stopPropagation();
                   prefill(c.currency);
-                }}>Add price</button
+                }}
               >
+                Add price
+              </button>
             </td>
           </tr>
         {/each}
@@ -233,8 +235,10 @@
                   <button
                     type="button"
                     class="link"
-                    onclick={async () => remove(p.entry_hash)}>Delete</button
+                    onclick={async () => remove(p.entry_hash)}
                   >
+                    Delete
+                  </button>
                 </td>
               </tr>
             {/each}

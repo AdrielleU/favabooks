@@ -133,8 +133,10 @@
                 aria-expanded={!closed}
                 onclick={() => {
                   toggle(a.account);
-                }}>{closed ? "▸" : "▾"}</button
+                }}
               >
+                {closed ? "▸" : "▾"}
+              </button>
               {a.account}
               <span class="muted">({a.rows.length})</span>
             </td>
@@ -152,12 +154,12 @@
               <tr>
                 <td class="nowrap">{short_date(r.date)}</td>
                 <td>
-                  <a href={`#context-${r.entry_hash}`}
-                    >{r.payee || r.narration}</a
-                  >
-                  {#if r.payee && r.narration}<span class="muted sub"
-                      >{r.narration}</span
-                    >{/if}
+                  <a href={`#context-${r.entry_hash}`}>
+                    {r.payee || r.narration}
+                  </a>
+                  {#if r.payee && r.narration}<span class="muted sub">
+                      {r.narration}
+                    </span>{/if}
                 </td>
                 <td class="muted">{r.split.map(leaf).join(", ")}</td>
                 <td class="num">{fmt(r.amount)}</td>
@@ -168,12 +170,12 @@
               <td></td>
               <td>Ending balance</td>
               <td></td>
-              <td class="num"
-                >{fmt(
+              <td class="num">
+                {fmt(
                   a.rows.reduce((s, r) => s + Math.round(r.amount * 100), 0) /
                     100,
-                )}</td
-              >
+                )}
+              </td>
               <td class="num">{fmt(a.closing)}</td>
             </tr>
           {/if}

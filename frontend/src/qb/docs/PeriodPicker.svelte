@@ -62,14 +62,16 @@
     </optgroup>
     {#if years.length}
       <optgroup label="Years">
-        {#each years as p (p.key)}<option value={p.key}>{p.label}</option
-          >{/each}
+        {#each years as p (p.key)}<option value={p.key}>
+            {p.label}
+          </option>{/each}
       </optgroup>
     {/if}
     {#if months.length}
       <optgroup label="Months">
-        {#each months as p (p.key)}<option value={p.key}>{p.label}</option
-          >{/each}
+        {#each months as p (p.key)}<option value={p.key}>
+            {p.label}
+          </option>{/each}
       </optgroup>
     {/if}
   </select>

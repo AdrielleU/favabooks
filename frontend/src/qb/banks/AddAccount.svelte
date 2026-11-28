@@ -332,9 +332,9 @@
               pick_bank(CUSTOM);
             }}
           >
-            <span class="avatar"
-              ><Icon name="sliders-horizontal" size={18} /></span
-            >
+            <span class="avatar">
+              <Icon name="sliders-horizontal" size={18} />
+            </span>
             <strong>Other bank</strong>
             <span class="muted">Map the columns of any CSV</span>
           </button>
@@ -348,9 +348,9 @@
               <label class="radio">
                 <input type="radio" bind:group={format_key} value={f.key} />
                 {f.kind}
-                {#if f.confidence === "unverified"}<span class="chip warn"
-                    >unverified</span
-                  >{/if}
+                {#if f.confidence === "unverified"}<span class="chip warn">
+                    unverified
+                  </span>{/if}
               </label>
             {/each}
           </fieldset>
@@ -373,10 +373,10 @@
               bind:value={last4}
               placeholder="1234"
             />
-            <small
-              >Tells two accounts at the same bank apart: the downloaded file's
-              name must contain these digits.</small
-            >
+            <small>
+              Tells two accounts at the same bank apart: the downloaded file's
+              name must contain these digits.
+            </small>
           </label>
         {/if}
         <div class="field">
@@ -392,9 +392,9 @@
             </button>
           {/if}
           {#if account && !$accounts_set.has(account)}
-            <small
-              >New account: Favabooks opens it in your ledger when you save.</small
-            >
+            <small>
+              New account: Favabooks opens it in your ledger when you save.
+            </small>
           {/if}
         </div>
         {#if kind === "stripe"}
@@ -430,11 +430,11 @@
         </section>
         <div class="row">
           <select bind:value={sample}>
-            <option value=""
-              >{kind === "custom"
+            <option value="">
+              {kind === "custom"
                 ? "Choose a statement file…"
-                : "Test with a file (optional)…"}</option
-            >
+                : "Test with a file (optional)…"}
+            </option>
             {#each inbox as f (f.filename)}
               <option value={f.filename}>{f.basename}</option>
             {/each}
@@ -482,14 +482,14 @@
             {#if roles.includes("amount")}
               <fieldset>
                 <legend>How are amounts shown?</legend>
-                <label class="radio"
-                  ><input type="radio" bind:group={negate} value={false} /> Negative
-                  amounts are money out</label
-                >
-                <label class="radio"
-                  ><input type="radio" bind:group={negate} value={true} /> Positive
-                  amounts are money out (typical for cards)</label
-                >
+                <label class="radio">
+                  <input type="radio" bind:group={negate} value={false} /> Negative
+                  amounts are money out
+                </label>
+                <label class="radio">
+                  <input type="radio" bind:group={negate} value={true} /> Positive
+                  amounts are money out (typical for cards)
+                </label>
               </fieldset>
             {/if}
             <label class="field">
@@ -571,21 +571,23 @@
     <div class="wizard-foot">
       {#if step_problem}<span class="bad">{step_problem}</span>{/if}
       <span class="spacer"></span>
-      <button type="button" class="qb-secondary" onclick={onclose}
-        >Cancel</button
-      >
+      <button type="button" class="qb-secondary" onclick={onclose}>
+        Cancel
+      </button>
       {#if step > 1}
-        <button type="button" class="qb-secondary" onclick={() => (step -= 1)}
-          >Back</button
-        >
+        <button type="button" class="qb-secondary" onclick={() => (step -= 1)}>
+          Back
+        </button>
       {/if}
       {#if step > 1 && step < 4}
         <button
           type="button"
           class="qb-primary"
           disabled={Boolean(step_problem)}
-          onclick={() => (step += 1)}>Next</button
+          onclick={() => (step += 1)}
         >
+          Next
+        </button>
       {:else if step === 4}
         <button
           type="button"

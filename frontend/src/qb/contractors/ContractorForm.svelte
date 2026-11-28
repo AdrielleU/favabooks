@@ -112,9 +112,9 @@
     <label>
       Tax classification
       <select bind:value={f.entity}>
-        {#each ENTITIES as [value, label] (value)}<option {value}
-            >{label}</option
-          >{/each}
+        {#each ENTITIES as [value, label] (value)}<option {value}>
+            {label}
+          </option>{/each}
       </select>
     </label>
     <label>
@@ -147,8 +147,10 @@
       W-9 / W-8BEN PDF {#if f.w9}(on file: <a
           href={legal_file_url(f.w9)}
           target="_blank"
-          rel="noopener noreferrer">{f.w9}</a
-        >){/if}
+          rel="noopener noreferrer"
+        >
+          {f.w9}
+        </a>){/if}
       <input type="file" bind:files accept=".pdf,image/*" />
     </label>
     <label>W-9 received <input type="date" bind:value={f.w9_date} /></label>
@@ -159,11 +161,11 @@
       <select bind:value={f.agreement}>
         <option value="">None linked</option>
         {#each agreements as a (a.entry_hash)}
-          <option value={a.path}
-            >{a.fields.counterparty}: {[a.fields.template, a.fields.title].find(
+          <option value={a.path}>
+            {a.fields.counterparty}: {[a.fields.template, a.fields.title].find(
               (s) => s !== undefined && s !== "",
-            ) ?? a.path}</option
-          >
+            ) ?? a.path}
+          </option>
         {/each}
       </select>
     </label>
@@ -172,8 +174,9 @@
   </div>
   <div class="btns">
     <button type="submit" class="qb-primary" disabled={busy}>Save</button>
-    <button type="button" class="qb-secondary" onclick={oncancel}>Cancel</button
-    >
+    <button type="button" class="qb-secondary" onclick={oncancel}>
+      Cancel
+    </button>
   </div>
   <p class="muted">
     The full SSN or EIN stays on the W-9 in your private legal folder; the books

@@ -79,9 +79,9 @@
     <p class="contact muted">
       {kit.agent.address}<br />
       {kit.agent.phone} ·
-      <a href={kit.agent.site} target="_blank" rel="noopener noreferrer"
-        >{new URL(kit.agent.site).host}</a
-      >
+      <a href={kit.agent.site} target="_blank" rel="noopener noreferrer">
+        {new URL(kit.agent.site).host}
+      </a>
     </p>
     <div class="btns">
       <a
@@ -132,8 +132,10 @@
               onclick={() => {
                 use_agent();
                 go("templates", "agent-change");
-              }}>Prepare it</button
+              }}
             >
+              Prepare it
+            </button>
           </li>
           <li>
             Once approved, cancel the old service's auto-renewal and ask for

@@ -118,9 +118,9 @@
     <strong>{parties.length}</strong>
   </div>
   <div class="qb-card stat">
-    <span
-      >{text.total_label}{period.key === "all" ? "" : `, ${period.label}`}</span
-    >
+    <span>
+      {text.total_label}{period.key === "all" ? "" : `, ${period.label}`}
+    </span>
     <strong>{money(total, currency)}</strong>
   </div>
   <a class="qb-card stat" href={$url_for(docs_url, { status: "unpaid" })}>
@@ -129,9 +129,9 @@
   </a>
   <a class="qb-card stat" href={$url_for(docs_url, { status: "overdue" })}>
     <span>Overdue</span>
-    <strong class:negative={overdue_total > 0}
-      >{money(overdue_total, currency)}</strong
-    >
+    <strong class:negative={overdue_total > 0}>
+      {money(overdue_total, currency)}
+    </strong>
   </a>
 </div>
 
@@ -223,9 +223,9 @@
         {#each rows as p (p.name)}
           <tr>
             <td>
-              <a class="cust-link" href={$url_for(docs_url, { party: p.name })}
-                ><strong class="cust-name">{p.name}</strong></a
-              >
+              <a class="cust-link" href={$url_for(docs_url, { party: p.name })}>
+                <strong class="cust-name">{p.name}</strong>
+              </a>
               {#if p.email}<span class="muted sub">{p.email}</span>{/if}
             </td>
             <td class="muted" title={p.category}>{leaf(p.category)}</td>
@@ -247,19 +247,20 @@
                       p.bank_paid,
                       p.currency,
                     )} by bank or check: check whether this vendor needs a 1099-NEC (ask for a W-9)."
-                    >1099?</span
                   >
+                    1099?
+                  </span>
                 {/if}
               </td>
             {/if}
             <td class="nowrap">{short_date(p.last_date)}</td>
           </tr>
         {:else}
-          <tr
-            ><td colspan="8" class="muted"
-              >No {text.parties_title.toLowerCase()} match.</td
-            ></tr
-          >
+          <tr>
+            <td colspan="8" class="muted">
+              No {text.parties_title.toLowerCase()} match.
+            </td>
+          </tr>
         {/each}
       </tbody>
     </table>
@@ -283,9 +284,9 @@
     <span class="big-icon"><Icon name="users" size={28} /></span>
     <h2>No {text.parties_title.toLowerCase()} yet</h2>
     <p class="muted">{text.parties_empty}</p>
-    <a class="button qb-primary" href={$url_for(docs_url)}
-      >Go to {text.docs_title}</a
-    >
+    <a class="button qb-primary" href={$url_for(docs_url)}>
+      Go to {text.docs_title}
+    </a>
   </div>
 {/if}
 

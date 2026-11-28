@@ -155,8 +155,10 @@
             href={t.link.href}
             target="_blank"
             rel="noopener noreferrer"
-            >{t.link.label} <Icon name="external-link" size={12} /></a
           >
+            {t.link.label}
+            <Icon name="external-link" size={12} />
+          </a>
         {/if}
       {/if}
     </div>
@@ -265,9 +267,9 @@
       </select>
     </label>
     {#if !status_saved}
-      <button type="button" class="link" disabled={busy} onclick={save_status}
-        >Save as the books' tax status</button
-      >
+      <button type="button" class="link" disabled={busy} onclick={save_status}>
+        Save as the books' tax status
+      </button>
     {/if}
 
     <label class="check">

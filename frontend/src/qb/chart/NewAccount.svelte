@@ -126,19 +126,19 @@
     <label>
       <span>Opening date</span>
       <input type="date" bind:value={date} required />
-      <small class="muted"
-        >On or before its first transaction. Your other accounts open on
-        {first_open?.toISOString().slice(0, 10) ?? "—"}.</small
-      >
+      <small class="muted">
+        On or before its first transaction. Your other accounts open on
+        {first_open?.toISOString().slice(0, 10) ?? "—"}.
+      </small>
     </label>
     <p class="preview">
       Will be added as <code>{account}</code>
     </p>
     <div class="foot">
       {#if problem}<span class="warn">{problem}</span>{/if}
-      <button type="button" class="qb-secondary" onclick={onclose}
-        >Cancel</button
-      >
+      <button type="button" class="qb-secondary" onclick={onclose}>
+        Cancel
+      </button>
       <button type="submit" class="qb-primary" disabled={busy || !!problem}>
         Add account
       </button>

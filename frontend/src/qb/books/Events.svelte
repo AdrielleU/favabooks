@@ -102,19 +102,19 @@
           <span class="muted">Nothing current yet</span>
         {/if}
         {#if t.upcoming}
-          <span class="next"
-            >Next: {t.upcoming.description} on {short_date(
-              t.upcoming.date,
-            )}</span
-          >
+          <span class="next">
+            Next: {t.upcoming.description} on {short_date(t.upcoming.date)}
+          </span>
         {/if}
         <button
           type="button"
           class="link"
           onclick={() => {
             start(t.type);
-          }}>Update</button
+          }}
         >
+          Update
+        </button>
       </div>
     {/each}
   </div>
@@ -162,8 +162,10 @@
           class="chip"
           onclick={() => {
             start(s);
-          }}>{label(s)}</button
+          }}
         >
+          {label(s)}
+        </button>
       {/each}
     </p>
   {/if}
@@ -179,8 +181,9 @@
           <tr class:future={e.date > data.today}>
             <td class="nowrap">
               {short_date(e.date)}
-              {#if e.date > data.today}<span class="upcoming">Upcoming</span
-                >{/if}
+              {#if e.date > data.today}<span class="upcoming">
+                  Upcoming
+                </span>{/if}
             </td>
             <td class="nowrap">{label(e.type)}</td>
             <td>{e.description}</td>
@@ -188,8 +191,10 @@
               <button
                 type="button"
                 class="link danger"
-                onclick={async () => remove(e.entry_hash)}>Delete</button
+                onclick={async () => remove(e.entry_hash)}
               >
+                Delete
+              </button>
             </td>
           </tr>
         {/each}

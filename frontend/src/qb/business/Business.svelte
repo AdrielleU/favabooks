@@ -184,15 +184,19 @@
         onclick={() => {
           go(t.id);
         }}
-        >{t.label}{#if t.id === "taxes" && late > 0}<span
+      >
+        {t.label}{#if t.id === "taxes" && late > 0}<span
             class="badge"
-            title="Late tax items">{late}</span
-          >{/if}{#if t.id === "contracts" && contracts.unrecorded.length > 0}<span
+            title="Late tax items"
+          >
+            {late}
+          </span>{/if}{#if t.id === "contracts" && contracts.unrecorded.length > 0}<span
             class="badge info"
             title="Signed files that need details"
-            >{contracts.unrecorded.length}</span
-          >{/if}</button
-      >
+          >
+            {contracts.unrecorded.length}
+          </span>{/if}
+      </button>
     {/each}
   </nav>
 

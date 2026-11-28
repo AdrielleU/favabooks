@@ -67,9 +67,9 @@
           {step.title}
           {#if step.form}<span class="badge">Form {step.form}</span>{/if}
           {#if step.fee !== undefined}
-            <span class="badge fee"
-              >{step.fee ? money(step.fee, "USD") : "Free"}</span
-            >
+            <span class="badge fee">
+              {step.fee ? money(step.fee, "USD") : "Free"}
+            </span>
           {/if}
         </h3>
         <p>{step.body}</p>

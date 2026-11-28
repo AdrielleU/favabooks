@@ -174,9 +174,9 @@
     {/if}
     <div class="foot">
       {#if problem}<span class="muted">{problem}</span>{/if}
-      <button type="button" class="qb-secondary" onclick={onclose}
-        >Cancel</button
-      >
+      <button type="button" class="qb-secondary" onclick={onclose}>
+        Cancel
+      </button>
       <button type="submit" class="qb-primary" disabled={busy || !!problem}>
         Save {text.doc}
       </button>

@@ -37,8 +37,10 @@
         <span
           class="change"
           class:good={k.good === true}
-          class:bad={k.good === false}>{k.change}</span
+          class:bad={k.good === false}
         >
+          {k.change}
+        </span>
       {/if}
     </div>
   {/each}

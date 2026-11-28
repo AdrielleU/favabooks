@@ -120,9 +120,9 @@
     }}
   >
     <span>Needs review</span>
-    <strong class:warn={(result.counts.review ?? 0) > 0}
-      >{result.counts.review ?? 0}</strong
-    >
+    <strong class:warn={(result.counts.review ?? 0) > 0}>
+      {result.counts.review ?? 0}
+    </strong>
   </button>
 </div>
 
@@ -161,8 +161,10 @@
         class="link"
         onclick={() => {
           go({ search: "" });
-        }}>Clear</button
+        }}
       >
+        Clear
+      </button>
     {/if}
   </form>
 </div>
@@ -225,8 +227,10 @@
                 <a
                   class="cell-line plain"
                   href={$url_for("qb_register/", { account_name: a })}
-                  title="Open register for {a}">{$account_label(a)}</a
+                  title="Open register for {a}"
                 >
+                  {$account_label(a)}
+                </a>
               {:else}
                 <span class="muted">—</span>
               {/each}
@@ -264,21 +268,18 @@
           <td colspan="5">
             {rows.length} transaction{rows.length === 1 ? "" : "s"}
             {#if sums.expense && sums.income}
-              <span class="muted"
-                >· net {money(
-                  (sums.income - sums.expense) / 100,
-                  currency,
-                )}</span
-              >
+              <span class="muted">
+                · net {money((sums.income - sums.expense) / 100, currency)}
+              </span>
             {/if}
           </td>
           <td class="num">
-            {#if sums.expense}<span class="foot-line"
-                >{money(sums.expense / 100, currency)} out</span
-              >{/if}
-            {#if sums.income}<span class="foot-line in"
-                >{money(sums.income / 100, currency)} in</span
-              >{/if}
+            {#if sums.expense}<span class="foot-line">
+                {money(sums.expense / 100, currency)} out
+              </span>{/if}
+            {#if sums.income}<span class="foot-line in">
+                {money(sums.income / 100, currency)} in
+              </span>{/if}
           </td>
           <td></td>
         </tr>

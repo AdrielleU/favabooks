@@ -61,22 +61,28 @@
       class="qb-primary"
       onclick={() => {
         go("start");
-      }}>Start an LLC <Icon name="arrow-right" size={16} /></button
+      }}
     >
+      Start an LLC <Icon name="arrow-right" size={16} />
+    </button>
     <button
       type="button"
       class="qb-secondary"
       onclick={() => {
         go("templates", "agent-change");
-      }}>Switch my agent</button
+      }}
     >
+      Switch my agent
+    </button>
     <button
       type="button"
       class="qb-secondary"
       onclick={() => {
         go("templates");
-      }}>Templates</button
+      }}
     >
+      Templates
+    </button>
   </div>
 </section>
 
@@ -87,9 +93,9 @@
       <ul class="plain">
         {#each next_taxes as t (t.id)}
           <li class:late={t.days < 0}>
-            <span class="muted"
-              >{short_date(new Date(`${t.due}T00:00:00Z`))}</span
-            >
+            <span class="muted">
+              {short_date(new Date(`${t.due}T00:00:00Z`))}
+            </span>
             {t.title}
             {#if t.days < 0}<strong class="late-tag">late</strong>{/if}
           </li>
@@ -103,8 +109,10 @@
       class="link"
       onclick={() => {
         go("taxes");
-      }}>Open the tax checklist</button
+      }}
     >
+      Open the tax checklist
+    </button>
   </section>
 
   <section class="qb-card">
@@ -127,9 +135,9 @@
                 <span class="what">
                   {r.narration}
                   {#if r.document}
-                    <span title={r.document}
-                      ><Icon name="paperclip" size={13} label="Receipt" /></span
-                    >
+                    <span title={r.document}>
+                      <Icon name="paperclip" size={13} label="Receipt" />
+                    </span>
                   {/if}
                 </span>
                 <span class="num">{money(r.amount, r.currency)}</span>
@@ -152,9 +160,9 @@
     </h3>
     <p class="big">
       {money(diy.first_year, "USD")}
-      <span class="muted small"
-        >first year, then {money(diy.yearly, "USD")}/yr</span
-      >
+      <span class="muted small">
+        first year, then {money(diy.yearly, "USD")}/yr
+      </span>
     </p>
     <table>
       <tbody>
@@ -203,8 +211,10 @@
           class="qb-primary"
           onclick={() => {
             go("agent");
-          }}>{agent ? "Switch" : "Choose"} agent</button
+          }}
         >
+          {agent ? "Switch" : "Choose"} agent
+        </button>
       </div>
     {:else}
       <p class="save">

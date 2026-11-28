@@ -117,9 +117,9 @@
 
 <div class="head">
   <p class="muted intro">
-    A 1099-NEC is due by <strong
-      >{short_date(new Date(`${due}T00:00:00Z`))}</strong
-    >
+    A 1099-NEC is due by <strong>
+      {short_date(new Date(`${due}T00:00:00Z`))}
+    </strong>
     for each contractor (not a corporation) you paid
     <strong>{m(threshold)}</strong> or more in {data.year} by bank, check, ACH or
     Zelle, to the IRS and to the contractor. Card and PayPal payments don't count;
@@ -142,8 +142,10 @@
       class="qb-primary"
       onclick={() => {
         editing = { contractor: null, name: "" };
-      }}><Icon name="plus" size={15} /> Add contractor</button
+      }}
     >
+      <Icon name="plus" size={15} /> Add contractor
+    </button>
   </div>
 </div>
 
@@ -152,9 +154,9 @@
     <strong>{data.contractors.length}</strong><span>contractors</span>
   </div>
   <div class="stat" class:alert={needed.length > 0} class:late>
-    <strong>{needed.length}</strong><span
-      >1099s to file{late ? " (late)" : ""}</span
-    >
+    <strong>{needed.length}</strong><span>
+      1099s to file{late ? " (late)" : ""}
+    </span>
   </div>
   <div class="stat">
     <strong>{filed.length}</strong><span>filed for {data.year}</span>
@@ -188,9 +190,9 @@
       >
         <Icon name="download" size={14} /> CSV for filing
       </button>
-      <a href={IRIS} target="_blank" rel="noopener noreferrer"
-        >File free with IRS IRIS <Icon name="external-link" size={13} /></a
-      >
+      <a href={IRIS} target="_blank" rel="noopener noreferrer">
+        File free with IRS IRIS <Icon name="external-link" size={13} />
+      </a>
     </div>
   </div>
   {#if paid.length}
@@ -217,17 +219,18 @@
                   onclick={() => {
                     open_rows[c.entry_hash] = open_rows[c.entry_hash] !== true;
                   }}
-                  ><Icon
+                >
+                  <Icon
                     name={open_rows[c.entry_hash] === true
                       ? "chevron-down"
                       : "chevron-right"}
                     size={14}
-                  />{c.name}</button
-                >
+                  />{c.name}
+                </button>
                 {#if s === "needed" && gaps.length}
-                  <br /><span class="small warn-text"
-                    >Missing: {gaps.join(", ")}</span
-                  >
+                  <br /><span class="small warn-text">
+                    Missing: {gaps.join(", ")}
+                  </span>
                 {/if}
               </td>
               <td class="num">{m(c.nec)}</td>
@@ -235,10 +238,9 @@
               <td>
                 <span class="badge b-{STATUS[s]?.[1]}">{STATUS[s]?.[0]}</span>
                 {#if c.filed}
-                  <br /><span class="small muted"
-                    >{short_date(c.filed.date)} · {c.filed.fields.method ??
-                      ""}</span
-                  >
+                  <br /><span class="small muted">
+                    {short_date(c.filed.date)} · {c.filed.fields.method ?? ""}
+                  </span>
                 {/if}
               </td>
               <td class="act">
@@ -248,8 +250,10 @@
                     class="link"
                     onclick={() => {
                       filing = filing === c.entry_hash ? "" : c.entry_hash;
-                    }}>{c.filed ? "Edit" : "Mark filed"}</button
+                    }}
                   >
+                    {c.filed ? "Edit" : "Mark filed"}
+                  </button>
                 {/if}
               </td>
             </tr>
@@ -276,9 +280,9 @@
                         <span class="muted">{short_date(p.date)}</span>
                         <span>{p.narration}</span>
                         <span class="num">{p.nec ? m(p.nec) : ""}</span>
-                        <span class="num muted"
-                          >{p.other ? `${m(p.other)} card/app` : ""}</span
-                        >
+                        <span class="num muted">
+                          {p.other ? `${m(p.other)} card/app` : ""}
+                        </span>
                       </li>
                     {:else}
                       <li class="muted">No payments in {data.year}.</li>
@@ -310,11 +314,11 @@
           <div class="who">
             <strong>{c.name}</strong>
             {#if c.fields.business_name}<span class="muted">
-                · {c.fields.business_name}</span
-              >{/if}
-            {#if c.fields.status === "ended"}<span class="badge b-muted"
-                >Ended</span
-              >{/if}
+                · {c.fields.business_name}
+              </span>{/if}
+            {#if c.fields.status === "ended"}<span class="badge b-muted">
+                Ended
+              </span>{/if}
             <span class="small muted">
               {entity_label(c.fields.entity)}{c.fields.tin_last4 !==
                 undefined && c.fields.tin_last4 !== ""
@@ -331,41 +335,46 @@
                 href={legal_file_url(c.fields.w9)}
                 target="_blank"
                 rel="noopener noreferrer"
-                ><Icon name="circle-check" size={13} /> W-9</a
               >
+                <Icon name="circle-check" size={13} /> W-9
+              </a>
             {:else if c.fields.w9_date}
-              <span class="ok-text"
-                ><Icon name="circle-check" size={13} /> W-9</span
-              >
+              <span class="ok-text">
+                <Icon name="circle-check" size={13} /> W-9
+              </span>
             {:else}
-              <span class="warn-text"
-                ><Icon name="triangle-alert" size={13} /> No W-9</span
-              >
+              <span class="warn-text">
+                <Icon name="triangle-alert" size={13} /> No W-9
+              </span>
             {/if}
             {#if c.fields.agreement}
               <a
                 href={legal_file_url(c.fields.agreement)}
                 target="_blank"
                 rel="noopener noreferrer"
-                ><Icon name="circle-check" size={13} /> Agreement</a
               >
+                <Icon name="circle-check" size={13} /> Agreement
+              </a>
             {:else}
               <a
                 class="muted"
                 href={$url_for("qb_business/", { tab: "contracts" })}
-                >No agreement</a
               >
+                No agreement
+              </a>
             {/if}
             <button
               type="button"
               class="link"
               onclick={() => {
                 editing = { contractor: c, name: "" };
-              }}>Edit</button
+              }}
             >
-            <button type="button" class="link" onclick={async () => remove(c)}
-              >Remove</button
-            >
+              Edit
+            </button>
+            <button type="button" class="link" onclick={async () => remove(c)}>
+              Remove
+            </button>
           </div>
         </li>
       {/each}
@@ -395,18 +404,18 @@
           {#each data.payees as p (p.name)}
             <tr>
               <td>
-                <strong>{p.name}</strong><br /><span class="small muted"
-                  >{p.category || "No category"} · {p.payments} payment{p.payments ===
+                <strong>{p.name}</strong><br /><span class="small muted">
+                  {p.category || "No category"} · {p.payments} payment{p.payments ===
                   1
                     ? ""
-                    : "s"}</span
-                >
+                    : "s"}
+                </span>
               </td>
               <td class="num">
                 {m(p.nec)}
-                {#if p.nec >= threshold}<br /><span class="small warn-text"
-                    >over the threshold</span
-                  >{/if}
+                {#if p.nec >= threshold}<br /><span class="small warn-text">
+                    over the threshold
+                  </span>{/if}
               </td>
               <td class="act">
                 <button
@@ -415,8 +424,10 @@
                   onclick={() => {
                     editing = { contractor: null, name: p.name };
                     window.scrollTo({ top: 0 });
-                  }}>Track as contractor</button
+                  }}
                 >
+                  Track as contractor
+                </button>
               </td>
             </tr>
           {/each}

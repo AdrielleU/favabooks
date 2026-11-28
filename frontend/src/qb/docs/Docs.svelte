@@ -197,25 +197,25 @@
     </div>
     <div class="stat">
       <span>{text.total_label}</span>
-      <strong
-        >{money(
+      <strong>
+        {money(
           cents_sum(party_docs, (d) => d.amount),
           currency,
-        )}</strong
-      >
+        )}
+      </strong>
     </div>
     <div class="stat">
       <span>Open balance</span>
-      <strong
-        >{money(
+      <strong>
+        {money(
           cents_sum(party_docs, (d) => d.balance),
           currency,
-        )}</strong
-      >
+        )}
+      </strong>
     </div>
-    <a href={$url_for(`${text.parties_report}/`)} class="back"
-      >All {text.parties_title.toLowerCase()}</a
-    >
+    <a href={$url_for(`${text.parties_report}/`)} class="back">
+      All {text.parties_title.toLowerCase()}
+    </a>
   </div>
 {/if}
 
@@ -257,9 +257,9 @@
     {#each AGING_BUCKETS as label, i (label)}
       <div class="bucket" class:is-late={i > 0 && (buckets[i] ?? 0) > 0}>
         <span class="bucket-label">{label}</span>
-        <strong class="bucket-value"
-          >{money((buckets[i] ?? 0) / 100, currency)}</strong
-        >
+        <strong class="bucket-value">
+          {money((buckets[i] ?? 0) / 100, currency)}
+        </strong>
       </div>
     {/each}
   </div>
@@ -292,8 +292,10 @@
           aria-label="Show all {text.parties_title.toLowerCase()}"
           onclick={() => {
             go({ party: "" });
-          }}><Icon name="x" size={14} /></button
+          }}
         >
+          <Icon name="x" size={14} />
+        </button>
       </span>
     {/if}
   </div>
@@ -375,15 +377,18 @@
             <td class="doc-no">
               <a
                 href={`#context-${d.entry_hashes[0] ?? ""}`}
-                title="View or edit">{d.number}</a
+                title="View or edit"
               >
+                {d.number}
+              </a>
             </td>
             <td class="party-cell">
               <a
                 class="plain"
                 href={$url_for(`${text.docs_report}/`, { party: d.party })}
-                >{d.party}</a
               >
+                {d.party}
+              </a>
               {#if d.memo && !d.memo.endsWith(d.number)}
                 <span class="muted sub">{d.memo}</span>
               {/if}
@@ -399,9 +404,9 @@
               {#if d.due}
                 {short_date(d.due)}
                 {#if d.status === "overdue"}
-                  <span class="late"
-                    >{days_between(d.due, data.today)} days late</span
-                  >
+                  <span class="late">
+                    {days_between(d.due, data.today)} days late
+                  </span>
                 {/if}
               {:else}
                 <span class="muted">—</span>
@@ -412,11 +417,14 @@
             <td>
               <span class="status {d.status}">{status_label(d.status)}</span>
               {#if d.paid_date && d.status === "paid"}
-                <span class="muted sub paid-with" title={d.paid_with.join(", ")}
-                  >{short_date(d.paid_date)}{d.paid_with.length
-                    ? ` ${text.paid_with_label} ${d.paid_with.map((a) => $account_label(a)).join(", ")}`
-                    : ""}</span
+                <span
+                  class="muted sub paid-with"
+                  title={d.paid_with.join(", ")}
                 >
+                  {short_date(d.paid_date)}{d.paid_with.length
+                    ? ` ${text.paid_with_label} ${d.paid_with.map((a) => $account_label(a)).join(", ")}`
+                    : ""}
+                </span>
               {/if}
             </td>
             <td class="icon-col">
@@ -427,8 +435,10 @@
                     href={$url_for_raw("document/", { filename: r.filename })}
                     target="_blank"
                     rel="noopener"
-                    title={r.name}><Icon name="paperclip" size={16} /></a
+                    title={r.name}
                   >
+                    <Icon name="paperclip" size={16} />
+                  </a>
                 {/if}
               {/each}
             </td>
@@ -437,8 +447,10 @@
                 <button
                   type="button"
                   class="qb-secondary small"
-                  onclick={() => (matching = d)}>Match payment</button
+                  onclick={() => (matching = d)}
                 >
+                  Match payment
+                </button>
               {/if}
             </td>
           </tr>
@@ -450,18 +462,18 @@
             {rows.length}
             {rows.length === 1 ? text.doc : `${text.doc}s`}
           </td>
-          <td class="num"
-            >{money(
+          <td class="num">
+            {money(
               cents_sum(rows, (d) => d.amount),
               currency,
-            )}</td
-          >
-          <td class="num"
-            >{money(
+            )}
+          </td>
+          <td class="num">
+            {money(
               cents_sum(rows, (d) => d.balance),
               currency,
-            )}</td
-          >
+            )}
+          </td>
           <td colspan="3"></td>
         </tr>
       </tfoot>
@@ -484,13 +496,16 @@
         type="button"
         class="qb-secondary"
         onclick={() => (dialog = "import")}
-        >Import {text.docs_title.toLowerCase()}</button
       >
+        Import {text.docs_title.toLowerCase()}
+      </button>
       <button
         type="button"
         class="qb-primary"
-        onclick={() => (dialog = "record")}>Record {a_doc}</button
+        onclick={() => (dialog = "record")}
       >
+        Record {a_doc}
+      </button>
     </div>
   </div>
 {/if}

@@ -206,12 +206,12 @@
                   class="indent"
                   style:padding-left={nested ? "1.1rem" : "0"}
                 >
-                  <strong
-                    >{a.nickname ||
+                  <strong>
+                    {a.nickname ||
                       (nested
                         ? (parts[parts.length - 1] ?? a.account)
-                        : parts.join(": "))}</strong
-                  >
+                        : parts.join(": "))}
+                  </strong>
                 </span>
                 <span class="muted sub">{a.account}</span>
                 {#if a.close_date}
@@ -221,45 +221,54 @@
               <td class="muted">{a.detail_type}</td>
               <td class="num">
                 {money(shown(a), chart.currency)}
-                {#if is_pnl(a.account)}<span class="muted sub">{year}</span
-                  >{/if}
+                {#if is_pnl(a.account)}<span class="muted sub">
+                    {year}
+                  </span>{/if}
               </td>
               <td class="num">{a.transactions || "—"}</td>
-              <td class="nowrap"
-                >{a.last_date ? short_date(a.last_date) : "—"}</td
-              >
+              <td class="nowrap">
+                {a.last_date ? short_date(a.last_date) : "—"}
+              </td>
               <td class="actions-col">
                 {#if is_money(a)}
                   <a
                     href={$url_for("qb_register/", { account_name: a.account })}
-                    >Register</a
                   >
+                    Register
+                  </a>
                 {:else}
-                  <a href={$url_for("qb_transactions/", { account: a.account })}
-                    >Transactions</a
+                  <a
+                    href={$url_for("qb_transactions/", { account: a.account })}
                   >
+                    Transactions
+                  </a>
                 {/if}
                 <a
                   href={$url_for(`account/${a.account}/`)}
                   title="Fava's account page with charts and balances"
-                  >Details</a
                 >
+                  Details
+                </a>
                 <button
                   type="button"
                   class="link"
                   title="Give this account a friendlier name"
                   onclick={() => {
                     start_rename(a);
-                  }}>Rename</button
+                  }}
                 >
+                  Rename
+                </button>
                 {#if a.close_date === null}
                   <button
                     type="button"
                     class="link"
                     onclick={() => {
                       start_close(a);
-                    }}>Close</button
+                    }}
                   >
+                    Close
+                  </button>
                 {/if}
               </td>
             </tr>
@@ -298,14 +307,18 @@
           type="button"
           class="qb-secondary"
           disabled={busy}
-          onclick={async () => rename("")}>Remove nickname</button
+          onclick={async () => rename("")}
         >
+          Remove nickname
+        </button>
       {/if}
       <button
         type="button"
         class="qb-secondary"
-        onclick={() => (renaming = null)}>Cancel</button
+        onclick={() => (renaming = null)}
       >
+        Cancel
+      </button>
       <button
         type="submit"
         class="qb-primary"
@@ -331,8 +344,10 @@
       <button
         type="button"
         class="qb-secondary"
-        onclick={() => (closing = null)}>Cancel</button
+        onclick={() => (closing = null)}
       >
+        Cancel
+      </button>
       <button
         type="button"
         class="qb-primary danger"

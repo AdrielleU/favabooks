@@ -134,9 +134,9 @@
       {:else}
         <p class="muted">
           These books have no inbox folder yet. Add one in Advanced → Edit
-          ledger files: <code
-            >2020-01-01 custom "fava-option" "import-dirs" "inbox"</code
-          >
+          ledger files: <code>
+            2020-01-01 custom "fava-option" "import-dirs" "inbox"
+          </code>
         </p>
       {/if}
 

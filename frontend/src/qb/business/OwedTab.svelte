@@ -336,11 +336,13 @@
   </p>
   <table>
     <thead>
-      <tr
-        ><th>Quarter</th><th>Due</th><th class="num">Paid by then</th><th
-          class="num">To keep pace</th
-        ><th class="num min">Penalty-safe</th><th></th></tr
-      >
+      <tr>
+        <th>Quarter</th><th>Due</th><th class="num">Paid by then</th><th
+          class="num"
+        >
+          To keep pace
+        </th><th class="num min">Penalty-safe</th><th></th>
+      </tr>
     </thead>
     <tbody>
       {#each plan.rows as row, i (row.quarter)}
@@ -354,9 +356,9 @@
           <td class="num min muted">{money(row.minimum, "USD")}</td>
           <td class="act">
             {#if s === "paid"}
-              <span class="ok"
-                ><Icon name="circle-check" size={14} /> Covered</span
-              >
+              <span class="ok">
+                <Icon name="circle-check" size={14} /> Covered
+              </span>
             {:else if s === "none"}
               <span class="muted">—</span>
             {:else if current}
@@ -370,9 +372,10 @@
                     row.short,
                   );
                 }}
-                >{s === "late" ? "Catch up:" : "Pay"}
-                {money(row.short, "USD")}</button
               >
+                {s === "late" ? "Catch up:" : "Pay"}
+                {money(row.short, "USD")}
+              </button>
             {:else if s === "late"}
               <span class="short">Short {money(row.short, "USD")}</span>
             {:else}
@@ -428,10 +431,10 @@
   <div class="kpi" class:owe={left > 0.5} class:refund={left < -0.5}>
     <span>{left >= 0 ? "Left to pay" : "Refund"}</span>
     <strong>{money(Math.abs(left), "USD")}</strong>
-    <small
-      >federal {money(r.fedBalance, "USD")} · {kit.name}
-      {money(r.state.balance, "USD")}</small
-    >
+    <small>
+      federal {money(r.fedBalance, "USD")} · {kit.name}
+      {money(r.state.balance, "USD")}
+    </small>
   </div>
 </div>
 
@@ -476,8 +479,10 @@
             class="qb-secondary"
             onclick={() => {
               reviewing = { read: null, saved: null };
-            }}>Enter by hand</button
+            }}
           >
+            Enter by hand
+          </button>
           <label class="button qb-primary upload" class:disabled={reading}>
             <Icon name="upload" size={14} />
             {reading ? "Reading…" : "Add a W-2 or 1099"}
@@ -516,9 +521,9 @@
                 <td>
                   {f.payer || "—"}
                   {#if !Object.keys(f.fields).some((k) => ESTIMATE_KEYS.has(k))}
-                    <br /><span class="muted small"
-                      >for reference, not added</span
-                    >
+                    <br /><span class="muted small">
+                      for reference, not added
+                    </span>
                   {/if}
                 </td>
                 <td class="num">{money(headline(f), "USD")}</td>
@@ -527,22 +532,28 @@
                     <a
                       href={legal_file_url(f.path)}
                       target="_blank"
-                      rel="noopener noreferrer">Open</a
+                      rel="noopener noreferrer"
                     >
+                      Open
+                    </a>
                   {/if}
                   <button
                     type="button"
                     class="link"
                     onclick={() => {
                       reviewing = { read: null, saved: f };
-                    }}>Edit</button
+                    }}
                   >
+                    Edit
+                  </button>
                   <button
                     type="button"
                     class="link"
                     disabled={busy}
-                    onclick={async () => remove_form(f)}>Remove</button
+                    onclick={async () => remove_form(f)}
                   >
+                    Remove
+                  </button>
                 </td>
               </tr>
             {/each}
@@ -606,15 +617,17 @@
           class="qb-primary"
           onclick={() => {
             start_payment("federal", "est-q1");
-          }}><Icon name="plus" size={14} /> Record a payment</button
+          }}
         >
+          <Icon name="plus" size={14} /> Record a payment
+        </button>
       </div>
 
       {#if form_open}
         <form id="tax-pay-form" class="pay-form" onsubmit={record}>
-          <label
-            >Paid on <input type="date" bind:value={pay.date} required /></label
-          >
+          <label>
+            Paid on <input type="date" bind:value={pay.date} required />
+          </label>
           <label>
             To
             <select bind:value={pay.jurisdiction}>
@@ -639,19 +652,19 @@
               bind:value={pay.tax_year}
             />
           </label>
-          <label
-            >Amount <input
+          <label>
+            Amount <input
               bind:value={pay.amount}
               placeholder="1,250.00"
               required
-            /></label
-          >
+            />
+          </label>
           <label>
             Paid from
             <select bind:value={pay.paid_from}>
-              {#each data.pay_from as a (a)}<option value={a}
-                  >{pay_from_label(a)}</option
-                >{/each}
+              {#each data.pay_from as a (a)}<option value={a}>
+                  {pay_from_label(a)}
+                </option>{/each}
             </select>
           </label>
           <label class="wide">
@@ -666,16 +679,18 @@
             <input type="file" bind:files accept=".pdf,image/*" />
           </label>
           <div class="wide btns">
-            <button type="submit" class="qb-primary" disabled={busy}
-              >Save payment</button
-            >
+            <button type="submit" class="qb-primary" disabled={busy}>
+              Save payment
+            </button>
             <button
               type="button"
               class="qb-secondary"
               onclick={() => {
                 form_open = false;
-              }}>Cancel</button
+              }}
             >
+              Cancel
+            </button>
           </div>
           <p class="wide muted small">
             Booked as an owner's draw to {TAX_ACCOUNT[pay.jurisdiction]}: your
@@ -695,20 +710,22 @@
                   <span
                     class="scope scope-{p.jurisdiction === 'federal'
                       ? 'federal'
-                      : 'state'}">{WHO[p.jurisdiction] ?? p.jurisdiction}</span
+                      : 'state'}"
                   >
+                    {WHO[p.jurisdiction] ?? p.jurisdiction}
+                  </span>
                   {KIND_LABELS[p.kind] ?? p.narration}
-                  {#if p.guessed}<span class="muted small"
-                      >(year guessed from the date)</span
-                    >{/if}
-                  {#if p.confirmation}<br /><span class="muted small"
-                      >Confirmation {p.confirmation}</span
-                    >{/if}
+                  {#if p.guessed}<span class="muted small">
+                      (year guessed from the date)
+                    </span>{/if}
+                  {#if p.confirmation}<br /><span class="muted small">
+                      Confirmation {p.confirmation}
+                    </span>{/if}
                 </td>
                 <td class="nowrap">
-                  {#if p.document}<span title={p.document}
-                      ><Icon name="paperclip" size={13} label="Receipt" /></span
-                    >{/if}
+                  {#if p.document}<span title={p.document}>
+                      <Icon name="paperclip" size={13} label="Receipt" />
+                    </span>{/if}
                 </td>
                 <td class="num">{money(p.amount, data.currency)}</td>
               </tr>
@@ -781,30 +798,27 @@
       <h3><Icon name="book-open" size={16} /> From your books</h3>
       <table>
         <tbody>
-          <tr
-            ><td>Business income</td><td class="num"
-              >{money(data.books.income, data.currency)}</td
-            ></tr
-          >
-          <tr
-            ><td>Business expenses</td><td class="num"
-              >{money(-data.books.expenses || 0, data.currency)}</td
-            ></tr
-          >
-          <tr class="total"
-            ><td>Net profit so far</td><td class="num"
-              >{money(
-                data.books.income - data.books.expenses,
-                data.currency,
-              )}</td
-            ></tr
-          >
+          <tr>
+            <td>Business income</td><td class="num">
+              {money(data.books.income, data.currency)}
+            </td>
+          </tr>
+          <tr>
+            <td>Business expenses</td><td class="num">
+              {money(-data.books.expenses || 0, data.currency)}
+            </td>
+          </tr>
+          <tr class="total">
+            <td>Net profit so far</td><td class="num">
+              {money(data.books.income - data.books.expenses, data.currency)}
+            </td>
+          </tr>
           {#if factor !== 1}
-            <tr
-              ><td>Projected full year</td><td class="num"
-                >{money(r.bizNet, data.currency)}</td
-              ></tr
-            >
+            <tr>
+              <td>Projected full year</td><td class="num">
+                {money(r.bizNet, data.currency)}
+              </td>
+            </tr>
           {/if}
         </tbody>
       </table>
@@ -838,35 +852,37 @@
           }}
         >
           {#each Object.entries(STATUS_LABELS) as [k, label] (k)}<option
-              value={k}>{label}</option
-            >{/each}
+              value={k}
+            >
+              {label}
+            </option>{/each}
         </select>
       </label>
       <div class="pair">
-        <label
-          >Children under 17 <input
+        <label>
+          Children under 17 <input
             inputmode="numeric"
             bind:value={inputs.dependents}
             placeholder="0"
-          /></label
-        >
-        <label
-          >People 65+ <input
+          />
+        </label>
+        <label>
+          People 65+ <input
             inputmode="numeric"
             bind:value={inputs.age65}
             placeholder="0"
-          /></label
-        >
+          />
+        </label>
       </div>
       {#snippet field(f: (typeof INPUT_FIELDS)[number])}
-        <label
-          >{f.label}
+        <label>
+          {f.label}
           <input
             inputmode="decimal"
             bind:value={inputs[f.key]}
             placeholder="0"
-          /></label
-        >
+          />
+        </label>
       {/snippet}
       <!-- eslint-disable-next-line @typescript-eslint/no-confusing-void-expression -- local snippet, see above -->
       {#each INPUT_FIELDS.slice(0, 3) as f (f.key)}{@render field(f)}{/each}
@@ -887,19 +903,19 @@
         />
       </label>
       <h4 class="sub">Last year (for the safe harbor)</h4>
-      <label
-        >Federal total tax (1040 line 24) <input
+      <label>
+        Federal total tax (1040 line 24) <input
           inputmode="decimal"
           bind:value={inputs.prior_fed_tax}
           placeholder={est.prior_source === "books"
             ? `≈ ${money(est.prior_fed ?? 0, "USD")} from the books`
             : ""}
-        /></label
-      >
-      <label
-        >{kit.name} tax (Form 140)
-        <input inputmode="decimal" bind:value={inputs.prior_state_tax} /></label
-      >
+        />
+      </label>
+      <label>
+        {kit.name} tax (Form 140)
+        <input inputmode="decimal" bind:value={inputs.prior_state_tax} />
+      </label>
       <label class="check">
         <input
           type="checkbox"
@@ -913,8 +929,10 @@
       <button
         type="submit"
         class="qb-primary"
-        disabled={busy || !inputs_changed}>Save</button
+        disabled={busy || !inputs_changed}
       >
+        Save
+      </button>
     </form>
   </div>
 </div>

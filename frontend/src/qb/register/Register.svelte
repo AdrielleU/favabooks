@@ -151,9 +151,9 @@
           <tr>
             <td class="date">
               {short_date(row.date)}
-              {#if row.flag === "!"}<span class="flag" title="Not reviewed"
-                  >!</span
-                >{/if}
+              {#if row.flag === "!"}<span class="flag" title="Not reviewed">
+                  !
+                </span>{/if}
             </td>
             <td>
               <a href={`#context-${row.entry_hash}`} title="Show and edit">
@@ -203,16 +203,17 @@
             </td>
           </tr>
         {:else}
-          <tr><td colspan="6" class="empty">No postings in this period.</td></tr
-          >
+          <tr>
+            <td colspan="6" class="empty">No postings in this period.</td>
+          </tr>
         {/each}
         {#each register.opening as opening (opening.currency)}
           <tr class="opening">
             <td></td>
             <td colspan="4">Balance forward</td>
-            <td class="num balance"
-              >{money(opening.amount, opening.currency)}</td
-            >
+            <td class="num balance">
+              {money(opening.amount, opening.currency)}
+            </td>
           </tr>
         {/each}
       </tbody>

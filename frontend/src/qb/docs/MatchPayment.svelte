@@ -88,9 +88,9 @@
                 <td class="nowrap">{short_date(p.date)}</td>
                 <td>
                   <strong>{p.payee || p.narration}</strong>
-                  {#if p.payee && p.narration}<span class="muted sub"
-                      >{p.narration}</span
-                    >{/if}
+                  {#if p.payee && p.narration}<span class="muted sub">
+                      {p.narration}
+                    </span>{/if}
                   <span class="muted sub">now in {leaf(p.category)}</span>
                 </td>
                 <td>{leaf(p.account)}</td>
@@ -103,8 +103,10 @@
                     type="button"
                     class={p.exact ? "qb-primary small" : "qb-secondary small"}
                     disabled={busy}
-                    onclick={async () => match(p)}>Match</button
+                    onclick={async () => match(p)}
                   >
+                    Match
+                  </button>
                 </td>
               </tr>
             {/each}
@@ -113,8 +115,9 @@
       </div>
     {/if}
     <div class="foot">
-      <button type="button" class="qb-secondary" onclick={onclose}>Close</button
-      >
+      <button type="button" class="qb-secondary" onclick={onclose}>
+        Close
+      </button>
     </div>
   </div>
 </ModalBase>

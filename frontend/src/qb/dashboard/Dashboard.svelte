@@ -77,9 +77,9 @@
   {#each kpis as kpi (kpi.label)}
     <div class="qb-card kpi">
       <span class="kpi-label">{kpi.label}</span>
-      <strong class:negative={kpi.value < 0}
-        >{money_short(kpi.value, cur)}</strong
-      >
+      <strong class:negative={kpi.value < 0}>
+        {money_short(kpi.value, cur)}
+      </strong>
       <span class="kpi-note">
         {#if kpi.delta !== null}
           {@const up = kpi.delta >= 0}
@@ -137,9 +137,9 @@
     </div>
     <p class="big" class:negative={data.this_month.net < 0}>
       {money(data.this_month.net, cur)}
-      <span class="muted"
-        >net profit, {month_name(data.this_month.month, "short")}</span
-      >
+      <span class="muted">
+        net profit, {month_name(data.this_month.month, "short")}
+      </span>
     </p>
     {#each [data.this_month, data.last_month] as month (month.month)}
       <div class="pnl">
@@ -224,8 +224,9 @@
       <ul class="bars">
         {#each data.top_expenses as row (row.account)}
           <li>
-            <a href={$url_for(`account/${row.account}/`)}>{leaf(row.account)}</a
-            >
+            <a href={$url_for(`account/${row.account}/`)}>
+              {leaf(row.account)}
+            </a>
             <span class="track">
               <span style:width="{(row.amount / max_expense) * 100}%"></span>
             </span>

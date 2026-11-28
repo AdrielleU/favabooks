@@ -201,8 +201,10 @@
               title="Remove member"
               onclick={() => {
                 profile.members.splice(i, 1);
-              }}><Icon name="x" size={14} label="Remove" /></button
+              }}
             >
+              <Icon name="x" size={14} label="Remove" />
+            </button>
           {/if}
         </div>
       {/each}
@@ -210,17 +212,18 @@
         type="button"
         class="link"
         onclick={() => profile.members.push(empty_member())}
-        ><Icon name="plus" size={14} /> Add member</button
       >
+        <Icon name="plus" size={14} /> Add member
+      </button>
       {#if total > 0 && Math.abs(total - 100) > 0.001}
         <p class="warn">Ownership adds up to {total}%, not 100%.</p>
       {/if}
     </fieldset>
 
     <fieldset>
-      <legend
-        >{kit.agent_term[0]?.toUpperCase()}{kit.agent_term.slice(1)}</legend
-      >
+      <legend>
+        {kit.agent_term[0]?.toUpperCase()}{kit.agent_term.slice(1)}
+      </legend>
       <label>
         Name
         <input bind:value={profile.agent_name} />
@@ -229,9 +232,9 @@
         Arizona street address
         <input bind:value={profile.agent_address} />
       </label>
-      <button type="button" class="link" onclick={use_agent}
-        >Use {kit.agent.name}</button
-      >
+      <button type="button" class="link" onclick={use_agent}>
+        Use {kit.agent.name}
+      </button>
       <label>
         Old agent (when switching)
         <input bind:value={profile.old_agent} placeholder="ZenBusiness Inc." />
@@ -288,11 +291,11 @@
             }}
           >
             <strong>{t.title}</strong>
-            <span class="use use-{t.use}"
-              >{USE[t.use]}{t.form !== undefined && t.form !== ""
+            <span class="use use-{t.use}">
+              {USE[t.use]}{t.form !== undefined && t.form !== ""
                 ? ` · ${t.form}`
-                : ""}</span
-            >
+                : ""}
+            </span>
           </button>
         </li>
       {/each}
@@ -316,8 +319,10 @@
               href={template.link.href}
               target="_blank"
               rel="noopener noreferrer"
-              >{template.link.label} <Icon name="external-link" size={13} /></a
             >
+              {template.link.label}
+              <Icon name="external-link" size={13} />
+            </a>
           {/if}
         </div>
         {#if gaps.length}

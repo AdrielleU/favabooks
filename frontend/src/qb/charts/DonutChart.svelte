@@ -71,15 +71,12 @@
         }}
       />
     {/each}
-    <text class="center" text-anchor="middle" dy="-0.2em"
-      >{hover === null ? "Total" : (slices[hover]?.label ?? "")}</text
-    >
-    <text class="center value" text-anchor="middle" dy="1.1em"
-      >{money(
-        hover === null ? total : (slices[hover]?.value ?? 0),
-        currency,
-      )}</text
-    >
+    <text class="center" text-anchor="middle" dy="-0.2em">
+      {hover === null ? "Total" : (slices[hover]?.label ?? "")}
+    </text>
+    <text class="center value" text-anchor="middle" dy="1.1em">
+      {money(hover === null ? total : (slices[hover]?.value ?? 0), currency)}
+    </text>
   </svg>
   <ul>
     {#each slices as s, i (s.label)}
