@@ -2,9 +2,14 @@
 # Every Python package in the image is the exact version (and hash) in
 # uv.lock, the same ones CI tests; --locked fails the build if uv.lock is
 # out of date with pyproject.toml. Update them with `make update-constraints`.
-FROM ghcr.io/astral-sh/uv:0.12.23 AS uv
-FROM node:24-trixie-slim AS node
-FROM python:3.14-slim-trixie AS build
+FROM ghcr.io/astral-sh/uv:0.13.10 AS uv
+FROM node:26-trixie-slim AS node
+FROM python:3.15-slim-trixie AS build
+# beancount has no Python 3.15 wheel yet, so it is compiled here: a C compiler
+# and m4 (beancount's build brings its own flex and bison, which need m4).
+RUN apt-get update \
+ && apt-get install -y --no-install-recommends build-essential m4 \
+ && rm -rf /var/lib/apt/lists/*
 COPY --from=uv /uv /usr/local/bin/uv
 COPY --from=node /usr/local/bin/node /usr/local/bin/node
 COPY --from=node /usr/local/lib/node_modules /usr/local/lib/node_modules
@@ -15,21 +20,25 @@ COPY . .
 # (PEP 440, without the leading v of the git tag), e.g. VERSION=0.1.0.
 ARG VERSION=0.0.0+dev
 ENV SETUPTOOLS_SCM_PRETEND_VERSION=${VERSION}
+# Every download is checked against uv.lock's hashes here (--require-hashes);
+# packages without a wheel for this Python (beancount) are built from their
+# hash-checked source. The runtime image then installs these wheels offline.
 RUN uv export --locked --no-dev --extra excel --extra ocr --no-emit-project \
-      --output-file /wheels/requirements.txt \
+      --output-file /tmp/requirements.txt \
+ && pip wheel --no-cache-dir --require-hashes --no-deps \
+      -r /tmp/requirements.txt --wheel-dir /wheels \
  && uv build --wheel --out-dir /wheels .
 
 # --- runtime ---
 # tesseract-ocr reads scanned tax forms (with the `ocr` extra's pypdfium2).
-FROM python:3.14-slim-trixie
+FROM python:3.15-slim-trixie
 RUN apt-get update \
  && apt-get install -y --no-install-recommends git tesseract-ocr \
  && rm -rf /var/lib/apt/lists/*
 COPY --from=build /wheels /wheels
-RUN pip install --no-cache-dir --root-user-action ignore --require-hashes \
-      -r /wheels/requirements.txt \
- && pip install --no-cache-dir --root-user-action ignore --no-deps \
-      /wheels/fava-*.whl \
+# The wheels were hash-checked (or built from hash-checked sources) above.
+RUN pip install --no-cache-dir --root-user-action ignore --no-index --no-deps \
+      /wheels/*.whl \
  && pip check \
  && rm -rf /wheels
 RUN useradd --create-home --uid 1000 fava \
