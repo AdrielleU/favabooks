@@ -664,6 +664,7 @@ dev = [
     { name = "hatchling" },
     { name = "mypy" },
     { name = "prek" },
+    { name = "pypdfium2" },
     { name = "pytest" },
     { name = "pytest-cov" },
     { name = "ruff" },
@@ -698,6 +699,7 @@ test = [
 types = [
     { name = "hatchling" },
     { name = "mypy" },
+    { name = "pypdfium2" },
     { name = "pytest" },
     { name = "ty" },
     { name = "typeguard" },
@@ -734,6 +736,7 @@ dev = [
     { name = "hatchling", specifier = ">=1.28,!=1.32.3" },
     { name = "mypy", specifier = ">=1.14" },
     { name = "prek" },
+    { name = "pypdfium2", specifier = ">=4.30" },
     { name = "pytest", specifier = ">=8" },
     { name = "pytest-cov", specifier = ">=6" },
     { name = "ruff", specifier = ">=0.11" },
@@ -761,6 +764,7 @@ test = [
 types = [
     { name = "hatchling", specifier = ">=1.28,!=1.32.3" },
     { name = "mypy", specifier = ">=1.14" },
+    { name = "pypdfium2", specifier = ">=4.30" },
     { name = "pytest", specifier = ">=8" },
     { name = "ty", specifier = ">=0.0.2" },
     { name = "typeguard", specifier = ">=4" },
