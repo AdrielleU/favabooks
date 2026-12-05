@@ -17,7 +17,9 @@ repos:
         args: ["--wrap", "80"]
         # qb-fork: contracts/ holds Common Paper's Standard Terms verbatim and
         # templates in the builder's own Markdown subset; don't reformat them.
-        exclude: "^contracts/"
+        # CLAUDE.md's compliance list is generated one rule per line by
+        # development-standard/tools/compliance-check.sh; wrapping breaks it.
+        exclude: "^(contracts/|CLAUDE\\.md$)"
         additional_dependencies:
           - mdformat-gfm
           - mdformat-frontmatter
