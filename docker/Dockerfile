@@ -31,16 +31,22 @@ RUN uv export --locked --no-dev --extra excel --extra ocr --no-emit-project \
 
 # --- runtime ---
 # tesseract-ocr reads scanned tax forms (with the `ocr` extra's pypdfium2).
+# `apt-get upgrade` takes Debian security fixes released since the base image
+# was published (Trivy scans the image; see .github/workflows/image-scan.yml).
 FROM python:3.15-slim-trixie
 RUN apt-get update \
+ && apt-get upgrade -y --no-install-recommends \
  && apt-get install -y --no-install-recommends git tesseract-ocr \
  && rm -rf /var/lib/apt/lists/*
 COPY --from=build /wheels /wheels
 # The wheels were hash-checked (or built from hash-checked sources) above.
+# pip is then removed: nothing at runtime uses it, and its vendored copies of
+# urllib3, certifi, msgpack and setuptools were most of the image's Python CVEs.
 RUN pip install --no-cache-dir --root-user-action ignore --no-index --no-deps \
       /wheels/*.whl \
  && pip check \
- && rm -rf /wheels
+ && rm -rf /wheels \
+ && pip uninstall -y --root-user-action ignore pip
 RUN useradd --create-home --uid 1000 fava \
  && mkdir /books && chown fava:fava /books
 # Starter books, copied on first run (see entrypoint.sh)

@@ -88,11 +88,7 @@ jobs:
       - if: always()
         run: cat packages.md >> "$GITHUB_STEP_SUMMARY"
 
+  # Build only (release.yml pushes images), then a Trivy scan: fails if
+  # uv.lock is stale or on a fixable HIGH/CRITICAL vulnerability.
   docker:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-      # Build only; release.yml pushes images. Fails if uv.lock is stale.
-      - run: docker build -f docker/Dockerfile --build-arg VERSION=0.0.0+ci .
+    uses: ./.github/workflows/image-scan.yml

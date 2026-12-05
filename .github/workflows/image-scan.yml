@@ -1,0 +1,41 @@
+# Docker image: build it and fail on known HIGH or CRITICAL vulnerabilities
+# that have a fix (Debian packages and Python packages in the image).
+#   - CI and releases call it (ci.yml's docker job), so a vulnerable image
+#     is never pushed.
+#   - Weekly (with a fresh base image) it shows whether Debian or Python
+#     fixes have landed since the last release: if it fails, cut a patch
+#     release so the server picks up the rebuilt image.
+# Trivy runs from its image pinned by digest (0.76.2; never 0.69.4-0.69.6,
+# which were malware, CVE-2026-33634). To bump it, take the new version's
+# index digest: `skopeo inspect --raw docker://aquasec/trivy:X.Y.Z | sha256sum`.
+name: Image scan
+
+on:
+  workflow_dispatch:
+  workflow_call:
+  schedule:
+    - cron: "41 6 * * 1" # Mondays 06:41 UTC
+
+permissions:
+  contents: read
+
+jobs:
+  scan:
+    # The schedule also fires in forks of Favabooks; only run it here.
+    if: github.event_name != 'schedule' || github.repository == 'AdrielleU/favabooks'
+    runs-on: ubuntu-latest
+    env:
+      TRIVY_IMAGE: aquasec/trivy:0.76.2@sha256:8f6bb947dbc528902e11f2f5be52f7b519f6a39d5d148f41166f2040499768fb
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # Build only; release.yml pushes images. Fails if uv.lock is stale.
+      - run: docker build --pull -f docker/Dockerfile --build-arg VERSION=0.0.0+ci -t favabooks:scan .
+      - run: docker save -o "$RUNNER_TEMP/image.tar" favabooks:scan
+      - name: Trivy (HIGH and CRITICAL with a fix available)
+        run: |
+          docker run --rm -v "$RUNNER_TEMP:/scan" "$TRIVY_IMAGE" image \
+            --input /scan/image.tar --scanners vuln \
+            --severity HIGH,CRITICAL --ignore-unfixed --exit-code 1 \
+            --format table
